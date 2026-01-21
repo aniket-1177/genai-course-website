@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Engineering Fundamentals</title>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body>
+<div class="course-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>GenAI Mastery</h2>
+            <ul class="unit-list">
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="01-python-fundamentals.html">1. Python Fundamentals</a></li>
+                <li><a href="02-llm-foundations.html">2. Foundations of LLMs</a></li>
+                <li><a href="03-prompt-engineering.html" class="active">3. Prompt Engineering</a></li>
+                <li><a href="04-langchain.html">4. LangChain</a></li>
+                <li><a href="05-rag.html">5. Retrieval Augmented Generation</a></li>
+                <li><a href="06-ethical-ai.html">6. Ethical & Responsible AI</a></li>
+                <li><a href="07-advanced-genai.html">7. Advanced Topics</a></li>
+            </ul>
+        </aside>
+    <!-- Main presentation area -->
+        <main class="main-content">
+
+            <div class="presentation-container">
+                <!-- Slide 1: Title -->
+                <div class="slide active title-slide">
+                    <h1>🎨 Prompt Engineering Fundamentals</h1>
+                    <p>Unit 3: The Art & Science of Talking to AI</p>
+                    <p style="margin-top: 30px; font-size: 1.2em;">Master the skill that makes GenAI truly powerful</p>
+                </div>
+
+                <!-- Slide 2: Unit Overview -->
+                <div class="slide">
+                    <h2>📚 Today's Journey</h2>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>From Zero to Prompt Hero</h3>
+                        <div class="steps-container" style="margin-top: 20px;">
+                            <div class="step-item">
+                                <h4 style="color: #667eea;">Introduction to Prompt Engineering</h4>
+                                <p>What it is and why it matters</p>
+                            </div>
+                            <div class="step-item">
+                                <h4 style="color: #667eea;">Anatomy of Effective Prompts</h4>
+                                <p>The building blocks of great prompts</p>
+                            </div>
+                            <div class="step-item">
+                                <h4 style="color: #667eea;">Zero-shot & Few-shot Learning</h4>
+                                <p>Teaching AI with examples (or without!)</p>
+                            </div>
+                            <div class="step-item">
+                                <h4 style="color: #667eea;">Advanced Techniques</h4>
+                                <p>Chain-of-thought, roles, templates</p>
+                            </div>
+                            <div class="step-item">
+                                <h4 style="color: #667eea;">Hands-on Workshop</h4>
+                                <p>Build your own prompt library</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 Goal:</strong> By the end, you'll be able to craft prompts that get exactly the outputs you need!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: INTRODUCTION -->
+
+                <!-- Slide 3: What is Prompt Engineering -->
+                <div class="slide">
+                    <span class="section-badge">3.1 Introduction to Prompt Engineering</span>
+                    <h2>🎯 What is Prompt Engineering?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Prompt Engineering</strong> = The art and science of crafting inputs (prompts) to get desired outputs from AI models
+                        </p>
+                    </div>
+                    <div class="comparison-grid" style="margin-top: 30px;">
+                        <div class="bad-example">
+                            <div class="prompt-label" style="background: #fc8181;">❌ Bad Prompt</div>
+                            <p style="margin-top: 10px;">"Tell me about AI"</p>
+                            <p style="font-size: 0.95em; margin-top: 10px; font-style: italic;">Vague, unfocused, unpredictable results</p>
+                        </div>
+                        <div class="vs-divider">→</div>
+                        <div class="good-example">
+                            <div class="prompt-label" style="background: #48bb78;">✅ Good Prompt</div>
+                            <p style="margin-top: 10px;">"Explain artificial intelligence in 3 bullet points for a high school student, focusing on real-world applications"</p>
+                            <p style="font-size: 0.95em; margin-top: 10px; font-style: italic;">Clear, specific, actionable</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 30px;">Why It Matters</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>🎯 Precision</h4>
+                            <p>Get exactly what you need, not random outputs</p>
+                        </div>
+                        <div class="card">
+                            <h4>⚡ Efficiency</h4>
+                            <p>Save time with first-try success</p>
+                        </div>
+                        <div class="card">
+                            <h4>💰 Cost Savings</h4>
+                            <p>Fewer tokens = lower API costs</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: The Prompt Engineering Mindset -->
+                <div class="slide">
+                    <span class="section-badge">3.1 Introduction to Prompt Engineering</span>
+                    <h2>🧠 The Prompt Engineering Mindset</h2>
+                    <h3>Think Like a Model Trainer</h3>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>❌ Common Mistakes</h4>
+                            <ul>
+                                <li>Assuming the model "knows" what you want</li>
+                                <li>Being too vague or too verbose</li>
+                                <li>Not providing context</li>
+                                <li>Expecting mind-reading</li>
+                                <li>Not iterating and testing</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>✅ Best Practices</h4>
+                            <ul>
+                                <li>Be explicit and specific</li>
+                                <li>Provide clear instructions</li>
+                                <li>Give context and examples</li>
+                                <li>Specify format and tone</li>
+                                <li>Test and refine iteratively</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 25px;">
+                        <h3>The Golden Rule of Prompting</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px; text-align: center;">
+                            <strong>"If a human wouldn't understand your instruction, neither will the AI"</strong>
+                        </p>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Pro Tip:</strong> Prompt engineering is empirical—what works for GPT-4 might not work for Claude. Always test!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: ANATOMY OF EFFECTIVE PROMPTS -->
+
+                <!-- Slide 5: Components of a Prompt -->
+                <div class="slide">
+                    <span class="section-badge">3.2 Anatomy of Effective Prompts</span>
+                    <h2>🧩 The 6 Components of Great Prompts</h2>
+                    <div class="formula-box">
+                        <h3>The Prompt Formula</h3>
+                        <div class="formula">Role + Context + Task + Format + Tone + Examples</div>
+                        <p style="margin-top: 10px; font-style: italic;">Not all components needed every time—choose what fits your use case!</p>
+                    </div>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>🎭 Role</h4>
+                            <p>"You are an expert..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Sets the persona</p>
+                        </div>
+                        <div class="card">
+                            <h4>📝 Context</h4>
+                            <p>"Given that..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Background info</p>
+                        </div>
+                        <div class="card">
+                            <h4>🎯 Task</h4>
+                            <p>"Please analyze..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">What to do</p>
+                        </div>
+                        <div class="card">
+                            <h4>📋 Format</h4>
+                            <p>"Output as JSON..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">How to structure</p>
+                        </div>
+                        <div class="card">
+                            <h4>🗣️ Tone</h4>
+                            <p>"Be professional..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Style of response</p>
+                        </div>
+                        <div class="card">
+                            <h4>📚 Examples</h4>
+                            <p>"Like this:..."</p>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Show don't tell</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Anatomy Example -->
+                <div class="slide">
+                    <span class="section-badge">3.2 Anatomy of Effective Prompts</span>
+                    <h2>🔍 Deconstructing a Great Prompt</h2>
+                    <div class="prompt-example">
+                        <div class="prompt-label">Complete Prompt Example</div>
+                        <p style="margin-top: 15px; line-height: 1.8;">
+                            <span class="tag">Role</span> <strong>You are an experienced Python developer.</strong><br><br>
+                            
+                            <span class="tag">Context</span> <strong>I'm building a web scraper for e-commerce sites.</strong><br><br>
+                            
+                            <span class="tag">Task</span> <strong>Write a Python function that extracts product titles and prices from HTML.</strong><br><br>
+                            
+                            <span class="tag">Format</span> <strong>Use BeautifulSoup4, include error handling, and add docstrings.</strong><br><br>
+                            
+                            <span class="tag">Tone</span> <strong>Explain your code with inline comments for a beginner.</strong><br><br>
+                            
+                            <span class="tag">Example</span> <strong>Example HTML: &lt;div class="product"&gt;&lt;h2&gt;Laptop&lt;/h2&gt;&lt;span&gt;$999&lt;/span&gt;&lt;/div&gt;</strong>
+                        </p>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>Result:</strong> A well-structured, commented, error-handled function that matches your exact needs!</p>
+                    </div>
+                    <div class="vs-divider">VS</div>
+                    <div class="error-box">
+                        <div class="prompt-label" style="background: #fc8181;">Poor Prompt</div>
+                        <p style="margin-top: 10px;">"Write code to scrape websites"</p>
+                        <p style="font-size: 0.95em; margin-top: 10px; font-style: italic;">Result: Generic, possibly wrong, no context-specific code</p>
+                    </div>
+                </div>
+
+                <!-- Slide 7: Clarity & Specificity -->
+                <div class="slide">
+                    <span class="section-badge">3.2 Anatomy of Effective Prompts</span>
+                    <h2>🎯 Clarity & Specificity</h2>
+                    <h3>The Specificity Spectrum</h3>
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div class="card" style="background: #fff5f5; border-color: #fc8181;">
+                            <h4 style="color: #c53030;">Too Vague</h4>
+                            <div class="prompt-example" style="margin-top: 15px;">
+                                <p>"Summarize this"</p>
+                            </div>
+                            <p style="margin-top: 10px;"><strong>Problem:</strong></p>
+                            <ul style="font-size: 0.95em;">
+                                <li>How long?</li>
+                                <li>What format?</li>
+                                <li>What to focus on?</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: #f0fff4; border-color: #48bb78;">
+                            <h4 style="color: #22543d;">Just Right</h4>
+                            <div class="prompt-example" style="margin-top: 15px;">
+                                <p>"Summarize this article in 3 bullet points, focusing on key findings and implications for healthcare"</p>
+                            </div>
+                            <p style="margin-top: 10px;"><strong>Clear:</strong></p>
+                            <ul style="font-size: 0.95em;">
+                                <li>Length: 3 points</li>
+                                <li>Format: Bullets</li>
+                                <li>Focus: Findings + healthcare</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 25px;">
+                        <h4>⚠️ Watch Out for Over-specification</h4>
+                        <p style="margin-top: 10px;">Too many constraints can be restrictive. Find the balance!</p>
+                        <div class="prompt-example" style="margin-top: 15px;">
+                            <p style="color: #c05621;">"Write exactly 247 words using only words starting with A-M, in iambic pentameter, about quantum computing..."</p>
+                            <p style="font-size: 0.9em; margin-top: 8px; font-style: italic;">This is probably too much! 😅</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: ZERO-SHOT LEARNING -->
+
+                <!-- Slide 8: Zero-shot Introduction -->
+                <div class="slide">
+                    <span class="section-badge">3.3 Zero-shot Learning</span>
+                    <h2>🚀 Zero-shot Learning: No Examples Needed</h2>
+                    <div class="highlight">
+                        <h3>What is Zero-shot?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Asking the model to perform a task <strong>without providing any examples</strong>—relying purely on its pre-trained knowledge
+                        </p>
+                    </div>
+                    <div class="interactive-demo">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Zero-shot Example</h4>
+                        <div class="prompt-example">
+                            <div class="prompt-label">Prompt</div>
+                            <p style="margin-top: 10px;">Classify the sentiment of this review as positive, negative, or neutral:<br><br>
+                            "The product arrived on time but the quality was disappointing."</p>
+                        </div>
+                        <div class="output-example" style="margin-top: 15px;">
+                            <div class="prompt-label" style="background: #319795;">Output</div>
+                            <p style="margin-top: 10px;">Sentiment: Negative</p>
+                        </div>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>✅ When to Use</h4>
+                            <ul>
+                                <li>Simple, common tasks</li>
+                                <li>Model has strong pre-training</li>
+                                <li>Quick prototyping</li>
+                                <li>General knowledge questions</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>❌ When to Avoid</h4>
+                            <ul>
+                                <li>Domain-specific tasks</li>
+                                <li>Complex formatting needs</li>
+                                <li>Specialized terminology</li>
+                                <li>Inconsistent quality</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Zero-shot Best Practices -->
+                <div class="slide">
+                    <span class="section-badge">3.3 Zero-shot Learning</span>
+                    <h2>💡 Zero-shot Best Practices</h2>
+                    <h3>Making Zero-shot Work Better</h3>
+                    <div class="steps-container" style="margin-top: 20px;">
+                        <div class="step-item">
+                            <h4>Be Crystal Clear About the Task</h4>
+                            <div class="grid-2" style="margin-top: 10px;">
+                                <div class="error-box">
+                                    <p><strong>❌ Vague:</strong> "Fix this code"</p>
+                                </div>
+                                <div class="success-box">
+                                    <p><strong>✅ Clear:</strong> "Debug this Python function that's throwing a TypeError"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <h4>Specify Output Format</h4>
+                            <div class="grid-2" style="margin-top: 10px;">
+                                <div class="error-box">
+                                    <p><strong>❌:</strong> "List the countries"</p>
+                                </div>
+                                <div class="success-box">
+                                    <p><strong>✅:</strong> "List the countries in alphabetical order, one per line"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <h4>Define Constraints</h4>
+                            <div class="grid-2" style="margin-top: 10px;">
+                                <div class="error-box">
+                                    <p><strong>❌:</strong> "Explain quantum physics"</p>
+                                </div>
+                                <div class="success-box">
+                                    <p><strong>✅:</strong> "Explain quantum physics in 2 paragraphs for a high school
+                                    <p><strong>✅:</strong> "Explain quantum physics in 2 paragraphs for a high school student"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <h4>Use Action Verbs</h4>
+                            <p style="margin-top: 10px;">Classify, Summarize, Extract, Generate, Translate, Rewrite, Analyze, Compare</p>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 Power Move:</strong> Combine clear instructions with role-setting: "As a Python expert, debug this function..."</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: FEW-SHOT LEARNING -->
+
+                <!-- Slide 10: Few-shot Introduction -->
+                <div class="slide">
+                    <span class="section-badge">3.4 Few-shot Learning</span>
+                    <h2>📚 Few-shot Learning: Learn from Examples</h2>
+                    <div class="highlight">
+                        <h3>What is Few-shot?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Providing <strong>2-5 examples</strong> of the task to teach the model the pattern you want
+                        </p>
+                    </div>
+                    <div class="interactive-demo">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Few-shot Example</h4>
+                        <div class="prompt-example">
+                            <div class="prompt-label">Prompt with Examples</div>
+                            <p style="margin-top: 10px;">
+                                Extract company name and sentiment from reviews:<br><br>
+                                
+                                Review: "Apple's new iPhone is amazing!"<br>
+                                Company: Apple | Sentiment: Positive<br><br>
+                                
+                                Review: "Tesla's customer service was terrible"<br>
+                                Company: Tesla | Sentiment: Negative<br><br>
+                                
+                                Review: "Google's search results are okay"<br>
+                                Company: Google | Sentiment: Neutral<br><br>
+                                
+                                Review: "Microsoft Teams keeps crashing, very frustrating"<br>
+                                Company:
+                            </p>
+                        </div>
+                        <div class="output-example" style="margin-top: 15px;">
+                            <div class="prompt-label" style="background: #319795;">Output</div>
+                            <p style="margin-top: 10px;">Company: Microsoft | Sentiment: Negative</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 11: Few-shot Power -->
+                <div class="slide">
+                    <span class="section-badge">3.4 Few-shot Learning</span>
+                    <h2>⚡ The Power of Few-shot</h2>
+                    <h3>Why Examples Are Magic</h3>
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>🎯 Shows Exact Format</h4>
+                            <p>Model learns the structure you want without explicit formatting instructions</p>
+                        </div>
+                        <div class="card">
+                            <h4>🎨 Demonstrates Style</h4>
+                            <p>Tone, formality, and approach are learned from examples</p>
+                        </div>
+                        <div class="card">
+                            <h4>🔧 Handles Edge Cases</h4>
+                            <p>Include tricky examples to show how to handle them</p>
+                        </div>
+                        <div class="card">
+                            <h4>📊 Improves Consistency</h4>
+                            <p>Outputs become more predictable and reliable</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 30px;">How Many Examples?</h3>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th>Examples</th>
+                            <th>Name</th>
+                            <th>When to Use</th>
+                        </tr>
+                        <tr>
+                            <td><strong>0</strong></td>
+                            <td>Zero-shot</td>
+                            <td>Simple tasks, quick tests</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td>One-shot</td>
+                            <td>Show format or style</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2-5</strong></td>
+                            <td>Few-shot</td>
+                            <td>Complex patterns, edge cases</td>
+                        </tr>
+                        <tr>
+                            <td><strong>10+</strong></td>
+                            <td>Many-shot</td>
+                            <td>Very specialized tasks</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1000+</strong></td>
+                            <td>Fine-tuning</td>
+                            <td>Production systems, specific domains</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Slide 12: Few-shot Best Practices -->
+                <div class="slide">
+                    <span class="section-badge">3.4 Few-shot Learning</span>
+                    <h2>🎓 Few-shot Best Practices</h2>
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <h4>Use Diverse Examples</h4>
+                            <p>Cover different scenarios and edge cases</p>
+                            <div class="success-box" style="margin-top: 10px;">
+                                <p>✅ Good: Positive, negative, neutral, mixed, sarcastic reviews</p>
+                            </div>
+                            <div class="error-box" style="margin-top: 5px;">
+                                <p>❌ Bad: Only positive reviews</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <h4>Be Consistent</h4>
+                            <p>Use the same format across all examples</p>
+                            <div class="prompt-example" style="margin-top: 10px;">
+                                <p>Input: [text]<br>Output: [result]<br><br>
+                                Input: [text]<br>Output: [result]</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <h4>Order Matters</h4>
+                            <p>Put the most important/relevant examples last (recency bias)</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Quality Over Quantity</h4>
+                            <p>3 perfect examples > 10 mediocre ones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: CHAIN-OF-THOUGHT -->
+
+                <!-- Slide 13: Chain-of-Thought Introduction -->
+                <div class="slide">
+                    <span class="section-badge">3.5 Chain-of-Thought Prompting</span>
+                    <h2>🧠 Chain-of-Thought: Show Your Work</h2>
+                    <div class="highlight">
+                        <h3>What is Chain-of-Thought (CoT)?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Prompting the model to <strong>explain its reasoning step-by-step</strong> before giving the final answer
+                        </p>
+                    </div>
+                    <div class="comparison-grid" style="margin-top: 25px;">
+                        <div class="error-box">
+                            <div class="prompt-label" style="background: #fc8181;">❌ Without CoT</div>
+                            <div class="prompt-example" style="margin-top: 10px;">
+                                <p><strong>Q:</strong> If a store has 23 apples and sells 17, then receives 45 more, how many apples does it have?</p>
+                                <p style="margin-top: 10px;"><strong>A:</strong> 51</p>
+                                <p style="font-size: 0.9em; margin-top: 5px; font-style: italic;">No reasoning shown, might be wrong</p>
+                            </div>
+                        </div>
+                        <div class="vs-divider">→</div>
+                        <div class="success-box">
+                            <div class="prompt-label" style="background: #48bb78;">✅ With CoT</div>
+                            <div class="prompt-example" style="margin-top: 10px;">
+                                <p><strong>Q:</strong> If a store has 23 apples and sells 17, then receives 45 more, how many apples does it have? Think step by step.</p>
+                                <p style="margin-top: 10px;"><strong>A:</strong> Let me solve this step by step:<br>
+                                1. Start: 23 apples<br>
+                                2. After selling 17: 23 - 17 = 6 apples<br>
+                                3. After receiving 45: 6 + 45 = 51 apples<br>
+                                Final answer: 51</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 14: CoT Benefits -->
+                <div class="slide">
+                    <span class="section-badge">3.5 Chain-of-Thought Prompting</span>
+                    <h2>🎯 Why Chain-of-Thought Works</h2>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>🔍 Better Accuracy</h4>
+                            <p>Especially for math, logic, and reasoning tasks</p>
+                            <div class="metric-box" style="margin-top: 15px;">
+                                <div class="metric-number">+40%</div>
+                                <div class="metric-label">Accuracy improvement on math problems</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h4>🐛 Easier Debugging</h4>
+                            <p>See where reasoning went wrong</p>
+                        </div>
+                        <div class="card">
+                            <h4>🎓 Handles Complexity</h4>
+                            <p>Breaks down multi-step problems</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 30px;">CoT Techniques</h3>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="box">
+                            <h4>Zero-shot CoT</h4>
+                            <p>Just add "Let's think step by step"</p>
+                            <div class="prompt-example" style="margin-top: 10px;">
+                                <p>"Solve this problem. Let's think step by step."</p>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Simple, works surprisingly well</p>
+                        </div>
+                        <div class="box">
+                            <h4>Few-shot CoT</h4>
+                            <p>Provide examples with reasoning</p>
+                            <div class="prompt-example" style="margin-top: 10px;">
+                                <p>Q: 5 + 3 = ?<br>
+                                A: Let me add: 5 + 3 = 8<br><br>
+                                Q: 10 - 4 = ?</p>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Most powerful, best results</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 15: CoT Real Examples -->
+                <div class="slide">
+                    <span class="section-badge">3.5 Chain-of-Thought Prompting</span>
+                    <h2>💼 CoT in Real Applications</h2>
+                    <h3>Example 1: Code Debugging</h3>
+                    <div class="prompt-example">
+                        <div class="prompt-label">Prompt</div>
+                        <p style="margin-top: 10px;">
+                            Debug this code. Think through what each line does step by step:<br><br>
+                            <code>
+                            def calculate(x):<br>
+                            &nbsp;&nbsp;result = x / 0<br>
+                            &nbsp;&nbsp;return result * 2
+                            </code>
+                        </p>
+                    </div>
+                    <div class="output-example" style="margin-top: 15px;">
+                        <div class="prompt-label" style="background: #319795;">Output</div>
+                        <p style="margin-top: 10px;">
+                            Let me analyze step by step:<br>
+                            1. Line 1: Function takes parameter x<br>
+                            2. Line 2: Attempts x / 0 - <strong>ERROR: Division by zero!</strong><br>
+                            3. Line 3: Would multiply by 2 (but never reached)<br><br>
+                            Problem: Division by zero on line 2<br>
+                            Fix: Add check for zero or use try-except
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Example 2: Data Analysis</h3>
+                    <div class="prompt-example">
+                        <div class="prompt-label">Prompt</div>
+                        <p style="margin-top: 10px;">
+                            Sales dropped 30% in Q3. Think through possible causes step by step.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SECTION 6: ROLE PROMPTING -->
+
+                <!-- Slide 16: Role Prompting -->
+                <div class="slide">
+                    <span class="section-badge">3.6 Role Prompting & System Instructions</span>
+                    <h2>🎭 Role Prompting: Wear Different Hats</h2>
+                    <div class="highlight">
+                        <h3>What is Role Prompting?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Telling the model to <strong>assume a specific persona or expertise</strong> to shape its responses
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">The Power of Roles</h3>
+                    <div class="comparison-grid" style="margin-top: 15px;">
+                        <div class="prompt-example" style="background: #fff5f5;">
+                            <div class="prompt-label" style="background: #fc8181;">Without Role</div>
+                            <p style="margin-top: 10px;">"Explain blockchain"</p>
+                            <div class="output-example" style="margin-top: 10px;">
+                                <p>Generic, medium complexity explanation</p>
+                            </div>
+                        </div>
+                        <div class="vs-divider">VS</div>
+                        <div class="prompt-example" style="background: #f0fff4;">
+                            <div class="prompt-label" style="background: #48bb78;">With Role</div>
+                            <p style="margin-top: 10px;">"You are a blockchain professor. Explain blockchain to first-year students."</p>
+                            <div class="output-example" style="margin-top: 10px;">
+                                <p>Educational, structured, beginner-friendly with analogies</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-3" style="margin-top: 25px;">
+                        <div class="card">
+                            <h4>🎓 Expert Roles</h4>
+                            <p style="font-size: 0.95em; margin-top: 10px;">
+                                "You are a senior data scientist..."<br>
+                                "As a cybersecurity expert..."<br>
+                                "You are a patent lawyer..."
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>👥 Audience Roles</h4>
+                            <p style="font-size: 0.95em; margin-top: 10px;">
+                                "Explain like I'm 5..."<br>
+                                "Write for C-level executives..."<br>
+                                "Teach a beginner..."
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h4>🎨 Creative Roles</h4>
+                            <p style="font-size: 0.95em; margin-top: 10px;">
+                                "You are a creative copywriter..."<br>
+                                "As a storyteller..."<br>
+                                "You are a comedian..."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 17: System Instructions -->
+                <div class="slide">
+                    <span class="section-badge">3.6 Role Prompting & System Instructions</span>
+                    <h2>⚙️ System Instructions: Setting Persistent Behavior</h2>
+                    <div class="highlight">
+                        <h3>System vs User Prompts</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;">
+                            <strong>System:</strong> Sets overall behavior (role, constraints, style)<br>
+                            <strong>User:</strong> Specific task or question
+                        </p>
+                    </div>
+                    <div class="interactive-demo">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Typical API Structure</h4>
+                        <div class="prompt-example">
+                            <div class="prompt-label">System Message</div>
+                            <p style="margin-top: 10px; color: #667eea;">
+                                "You are a helpful Python tutor. Always:<br>
+                                - Explain concepts simply<br>
+                                - Provide working code examples<br>
+                                - Use comments to explain each line<br>
+                                - Suggest best practices"
+                            </p>
+                        </div>
+                        <div class="prompt-example" style="margin-top: 15px;">
+                            <div class="prompt-label">User Message</div>
+                            <p style="margin-top: 10px;">
+                                "How do I read a CSV file?"
+                            </p>
+                        </div>
+                        <div class="output-example" style="margin-top: 15px;">
+                            <div class="prompt-label" style="background: #319795;">AI follows system rules</div>
+                            <p style="margin-top: 10px;">
+                                Great question! Let me show you the simplest way...<br>
+                                [Provides simple explanation + commented code + best practices]
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Pro Tip:</strong> System instructions are perfect for chatbots—set once, affects all conversations!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 18: Role Examples -->
+                <div class="slide">
+                    <span class="section-badge">3.6 Role Prompting & System Instructions</span>
+                    <h2>🎯 Effective Role Patterns</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>Pattern 1: Expert + Constraints</h4>
+                            <div class="template-box" style="margin-top: 10px;">
+                                You are a [EXPERTISE] with [X] years of experience.<br>
+                                Always [BEHAVIOR].<br>
+                                Never [CONSTRAINT].
+                            </div>
+                            <div class="success-box" style="margin-top: 10px;">
+                                <p style="font-size: 0.95em;">
+                                    "You are a security researcher with 10 years experience. Always mention potential risks. Never recommend insecure practices."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Pattern 2: Persona + Style</h4>
+                            <div class="template-box" style="margin-top: 10px;">
+                                You are a [PERSONA] who [CHARACTERISTIC].<br>
+                                Respond in a [TONE] manner.
+                            </div>
+                            <div class="success-box" style="margin-top: 10px;">
+                                <p style="font-size: 0.95em;">
+                                    "You are a friendly teacher who loves making complex topics simple. Respond in an encouraging, patient manner."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Pattern 3: Multi-Role</h4>
+                            <div class="template-box" style="margin-top: 10px;">
+                                You are both a [ROLE1] and [ROLE2].<br>
+                                Consider [PERSPECTIVE1] and [PERSPECTIVE2].
+                            </div>
+                            <div class="success-box" style="margin-top: 10px;">
+                                <p style="font-size: 0.95em;">
+                                    "You are both a developer and product manager. Consider technical feasibility and user experience."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Pattern 4: Negative Instructions</h4>
+                            <div class="template-box" style="margin-top: 10px;">
+                                You are a [ROLE].<br>
+                                DO NOT: [UNWANTED BEHAVIOR]
+                            </div>
+                            <div class="success-box" style="margin-top: 10px;">
+                                <p style="font-size: 0.95em;">
+                                    "You are a medical advisor. DO NOT: Provide diagnoses, recommend specific treatments, or replace professional medical advice."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 7: TEMPLATES & FRAMEWORKS -->
+
+                <!-- Slide 19: Prompt Templates -->
+                <div class="slide">
+                    <span class="section-badge">3.7 Prompt Templates & Frameworks</span>
+                    <h2>📋 Prompt Templates: Reusable Patterns</h2>
+                    <div class="highlight">
+                        <h3>Why Templates?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Build once, use everywhere. Templates ensure <strong>consistency</strong> and save <strong>time</strong>
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Template 1: Content Summarization</h3>
+                    <div class="template-box">
+                        Summarize the following [TYPE] in [NUMBER] [FORMAT]:<br><br>
+                        
+                        [CONTENT]<br><br>
+                        
+                        Focus on: [FOCUS_AREAS]<br>
+                        Target audience: [AUDIENCE]
+                    </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>Example Use:</strong></p>
+                        <p style="margin-top: 8px;">"Summarize the following <span style="background: #fef5e7;">research paper</span> in <span style="background: #fef5e7;">3 bullet points</span>. Focus on: <span style="background: #fef5e7;">methodology and results</span>. Target audience: <span style="background: #fef5e7;">non-experts</span>"</p>
+                    </div>
+                </div>
+
+                <!-- Slide 20: More Templates -->
+                <div class="slide">
+                    <span class="section-badge">3.7 Prompt Templates & Frameworks</span>
+                    <h2>🛠️ Essential Prompt Templates</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>Template 2: Code Generation</h4>
+                            <div class="template-box" style="margin-top: 10px; font-size: 0.95em;">
+                                Write a [LANGUAGE] function that [TASK].<br><br>
+                                
+                                Requirements:<br>
+                                - [REQ1]<br>
+                                - [REQ2]<br>
+                                - [REQ3]<br><br>
+                                
+                                Include:<br>
+                                - Error handling<br>
+                                - Docstrings<br>
+                                - Type hints<br>
+                                - Example usage
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Template 3: Data Extraction</h4>
+                            <div class="template-box" style="margin-top: 10px; font-size: 0.95em;">
+                                Extract [FIELDS] from the text below.<br><br>
+                                
+                                Format as JSON:<br>
+                                {<br>
+                                &nbsp;&nbsp;"field1": "value",<br>
+                                &nbsp;&nbsp;"field2": "value"<br>
+                                }<br><br>
+                                
+                                Text: [INPUT_TEXT]
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Template 4: Creative Writing</h4>
+                            <div class="template-box" style="margin-top: 10px; font-size: 0.95em;">
+                                Write a [TYPE] about [TOPIC].<br><br>
+                                
+                                Style: [STYLE]<br>
+                                Tone: [TONE]<br>
+                                Length: [LENGTH]<br>
+                                Target audience: [AUDIENCE]<br><br>
+                                
+                                Include: [ELEMENTS]
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>Template 5: Analysis</h4>
+                            <div class="template-box" style="margin-top: 10px; font-size: 0.95em;">
+                                Analyze [SUBJECT] for [PURPOSE].<br><br>
+                                
+                                Consider:<br>
+                                1. [ASPECT1]<br>
+                                2. [ASPECT2]<br>
+                                3. [ASPECT3]<br><br>
+                                
+                                Provide: Findings, Insights, Recommendations
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 21: Frameworks -->
+                <div class="slide">
+                    <span class="section-badge">3.7 Prompt Templates & Frameworks</span>
+                    <h2>🎯 Popular Prompting Frameworks</h2>
+                    <h3>1. CRISPE Framework</h3>
+                    <div class="box">
+                        <ul>
+                            <li><strong>C</strong>apacity and Role</li>
+                            <li><strong>R</strong>insight (Context)</li>
+                            <li><strong>I</strong>nstructions</li>
+                            <li><strong>S</strong>tatement (Task)</li>
+                            <li><strong>P</strong>ersonality (Tone)</li>
+                            <li><strong>E</strong>xperiment (Iterate)</li>
+                        </ul>
+                    </div>
+                    <h3 style="margin-top: 20px;">2. RISEN Framework</h3>
+                    <div class="box">
+                        <ul>
+                            <li><strong>R</strong>ole: Who is the AI?</li>
+                            <li><strong>I</strong>nstructions: What to do?</li>
+                            <li><strong>S</strong>teps: How to do it?</li>
+                            <li><strong>E</strong>nd goal: What's the output?</li>
+                            <li><strong>N</strong>arrowing: Constraints</li>
+                        </ul>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Remember:</strong> Frameworks are guides, not rules. Adapt to your needs!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: WORKSHOP -->
+
+                <!-- Slide 22: Workshop Introduction -->
+                <div class="slide">
+                    <span class="section-badge">3.8 Interactive Prompt Workshop</span>
+                    <h2>🔬 Hands-on Workshop Time!</h2>
+                    <div class="highlight">
+                        <h3>What We'll Do</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Build prompts together, test them live, and create your personal prompt library
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Workshop Structure</h3>
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <h4>Round 1: Zero-shot Challenge (10 min)</h4>
+                            <p>Write prompts for common tasks without examples</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Round 2: Few-shot Practice (10 min)</h4>
+                            <p>Add examples to improve your prompts</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Round 3: CoT Application (10 min)</h4>
+                            <p>Apply chain-of-thought to complex problems</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Round 4: Template Building (15 min)</h4>
+                            <p>Create reusable templates for your use cases</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Tool:</strong> We'll use ChatGPT/Claude/Gemini - bring your laptops!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 23: Workshop Challenges -->
+                <div class="slide">
+                    <span class="section-badge">3.8 Interactive Prompt Workshop</span>
+                    <h2>💪 Workshop Challenges</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Challenge 1: Email Writer</h4>
+                            <p style="margin-top: 10px;"><strong>Task:</strong> Write a prompt that generates professional emails</p>
+                            <p style="margin-top: 8px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 5px;">
+                                <li>Adjustable tone (formal/casual)</li>
+                                <li>Different purposes (request/update/apology)</li>
+                                <li>Custom signature</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Challenge 2: Code Reviewer</h4>
+                            <p style="margin-top: 10px;"><strong>Task:</strong> Create a prompt for code review</p>
+                            <p style="margin-top: 8px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 5px;">
+                                <li>Check for bugs</li>
+                                <li>Suggest improvements</li>
+                                <li>Explain reasoning</li>
+                            </ul>
+                        </div>
+        <!-- 
+                        <div class="card">
+                            <h4>Challenge<!DOCTYPE html> -->
+                        <div class="card">
+                            <h4>Challenge 3: Data Analyzer</h4>
+                            <p style="margin-top: 10px;"><strong>Task:</strong> Create a prompt for analyzing datasets</p>
+                            <p style="margin-top: 8px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 5px;">
+                                <li>Use chain-of-thought for reasoning</li>
+                                <li>Output key insights and visualization suggestions</li>
+                                <li>Handle edge cases like missing data</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Challenge 4: Content Generator</h4>
+                            <p style="margin-top: 10px;"><strong>Task:</strong> Build a prompt for generating social media content</p>
+                            <p style="margin-top: 8px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 5px;">
+                                <li>Incorporate role prompting (e.g., as a marketer)</li>
+                                <li>Specify tone and length</li>
+                                <li>Include calls to action</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 Instructions:</strong> Work in pairs, test your prompts with an LLM, and share what worked/didn't!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 24: Conclusion & Key Takeaways -->
+                <div class="slide">
+                    <span class="section-badge">Unit Conclusion</span>
+                    <h2>🏆 Congratulations! You're Now a Prompt Engineer</h2>
+                    
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>Key Takeaways</h3>
+                        <div class="grid-3" style="margin-top: 20px;">
+                            <div class="card">
+                                <h4>🎯 Precision Matters</h4>
+                                <p>Clear, specific prompts yield dramatically better results</p>
+                            </div>
+                            <div class="card">
+                                <h4>🧩 Use the 6 Components</h4>
+                                <p>Role + Context + Task + Format + Tone + Examples</p>
+                            </div>
+                            <div class="card">
+                                <h4>🚀 Zero-shot vs Few-shot</h4>
+                                <p>Use zero-shot for simple tasks, few-shot for patterns and consistency</p>
+                            </div>
+                            <div class="card">
+                                <h4>🧠 Chain-of-Thought</h4>
+                                <p>Force step-by-step reasoning for complex problems</p>
+                            </div>
+                            <div class="card">
+                                <h4>🎭 Role Prompting</h4>
+                                <p>Make the AI adopt expert personas for better outputs</p>
+                            </div>
+                            <div class="card">
+                                <h4>📋 Templates & Frameworks</h4>
+                                <p>Build reusable prompts for efficiency and consistency</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Your Next Steps</h3>
+                    <div class="steps-container" style="margin-top: 20px;">
+                        <div class="step-item">
+                            <h4>Practice Daily</h4>
+                            <p>Apply these techniques in every AI interaction</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Build Your Prompt Library</h4>
+                            <p>Save your best prompts for reuse across projects</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Experiment & Iterate</h4>
+                            <p>Test across models (GPT, Claude, Gemini) and refine</p>
+                        </div>
+                        <div class="step-item">
+                            <h4>Share Knowledge</h4>
+                            <p>Teach others — teaching solidifies your mastery</p>
+                        </div>
+                    </div>
+
+                    <div class="success-box" style="margin-top: 30px; text-align: center;">
+                        <p style="font-size: 1.6em;"><strong>Thank You!</strong></p>
+                        <p style="margin-top: 15px; font-size: 1.3em;">You now have the superpower to make GenAI work for you — not the other way around.</p>
+                        <p style="margin-top: 20px;">Questions? Let's discuss! 👏</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">24</span>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+                <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+            </div>
+        </main>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+
+</body>
+</html>                        

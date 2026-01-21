@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundations of Large Language Models</title>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body>
+<div class="course-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>GenAI Mastery</h2>
+            <ul class="unit-list">
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="01-python-fundamentals.html">1. Python Fundamentals</a></li>
+                <li><a href="02-llm-foundations.html" class="active">2. Foundations of LLMs</a></li>
+                <li><a href="03-prompt-engineering.html">3. Prompt Engineering</a></li>
+                <li><a href="04-langchain.html">4. LangChain</a></li>
+                <li><a href="05-rag.html">5. Retrieval Augmented Generation</a></li>
+                <li><a href="06-ethical-ai.html">6. Ethical & Responsible AI</a></li>
+                <li><a href="07-advanced-genai.html">7. Advanced Topics</a></li>
+            </ul>
+        </aside>
+
+    <!-- Main presentation area -->
+        <main class="main-content">
+            <div class="presentation-container">
+                <!-- Slide 1: Title -->
+                <div class="slide active title-slide">
+                    <h1>🧠 Foundations of Large Language Models</h1>
+                    <p>Unit 2: How Modern AI Really Works</p>
+                    <p style="margin-top: 30px; font-size: 1.2em;">Understanding Transformers, Architectures & Training</p>
+                </div>
+
+                <!-- Slide 2: Unit Overview -->
+                <div class="slide">
+                    <h2>📚 What We'll Learn Today</h2>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>Journey Through Modern LLMs</h3>
+                        <div class="timeline" style="margin-top: 20px;">
+                            <div class="timeline-item">
+                                <h4 style="color: #667eea;">2.1 Transformer Architecture & Attention</h4>
+                                <p>The revolutionary architecture that changed everything</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 style="color: #667eea;">2.2 Key LLM Types</h4>
+                                <p>GPT, BERT, LLaMA - understanding the big players</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 style="color: #667eea;">2.3 Training Methodologies</h4>
+                                <p>Pre-training, fine-tuning, and how models learn</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 By the end:</strong> You'll understand how ChatGPT, Claude, and other LLMs actually work under the hood!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Before Transformers -->
+                <div class="slide">
+                    <h2>⏮️ The World Before Transformers</h2>
+                    <h3>The Problem: Sequential Processing</h3>
+                    <div class="two-column">
+                        <div class="box">
+                            <h4>🐌 RNNs & LSTMs (Pre-2017)</h4>
+                            <ul>
+                                <li>Process word by word</li>
+                                <li>Can't parallelize</li>
+                                <li>Forget long contexts</li>
+                                <li>Slow to train</li>
+                            </ul>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>Word1 → Word2 → Word3 → Word4</p>
+                                <p style="font-size: 0.9em; margin-top: 5px;">(Must process in order)</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>⚡ Transformers (2017+)</h4>
+                            <ul>
+                                <li>Process all words at once</li>
+                                <li>Highly parallelizable</li>
+                                <li>Remember everything</li>
+                                <li>Fast to train</li>
+                            </ul>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>Word1 ⟷ Word2 ⟷ Word3 ⟷ Word4</p>
+                                <p style="font-size: 0.9em; margin-top: 5px;">(All words see each other)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 The Breakthrough:</strong> "Attention Is All You Need" paper (2017) - transformers became the foundation of all modern LLMs!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: TRANSFORMER ARCHITECTURE -->
+
+                <!-- Slide 4: Transformer Overview -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>🏗️ The Transformer Architecture</h2>
+                    <div class="diagram">
+                        <div style="font-size: 1.8em; margin-bottom: 20px;">📥</div>
+                        <p style="font-weight: bold; font-size: 1.3em;">Input Text</p>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #e6fffa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <p style="font-weight: bold;">Embedding Layer</p>
+                            <p style="font-size: 0.9em;">Converts words to vectors</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #fef5e7; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <p style="font-weight: bold;">Encoder / Decoder Layers</p>
+                            <p style="font-size: 0.9em;">Self-Attention + Feed Forward</p>
+                            <p style="font-size: 0.9em;">(Repeated 12-96 times)</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                            <p style="font-weight: bold;">Output Layer</p>
+                            <p style="font-size: 0.9em;">Predicts next token</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="font-size: 1.8em; margin-top: 20px;">📤</div>
+                        <p style="font-weight: bold; font-size: 1.3em;">Generated Text</p>
+                    </div>
+                </div>
+
+                <!-- Slide 5: What is Attention? -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>👀 What is "Attention"?</h2>
+                    <div class="highlight">
+                        <h3>The Core Idea</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Attention = "Which words should I focus on?"</strong>
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Example: Understanding Context</h3>
+                    <div class="box" style="margin-top: 15px;">
+                        <p style="font-size: 1.3em;">"The <strong style="color: #667eea;">animal</strong> didn't cross the street because <strong style="color: #667eea;">it</strong> was too tired."</p>
+                        <div class="visual-block" style="margin-top: 20px;">
+                            <p style="font-size: 1.2em;"><strong>"it"</strong> pays attention to <strong>"animal"</strong> (not "street")</p>
+                            <p style="margin-top: 10px;">Attention weight: animal = 0.8, street = 0.1, tired = 0.1</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Without Attention</h3>
+                    <div class="warning-box">
+                        <p>Old models: "it" = just the previous word or fixed distance</p>
+                        <p style="margin-top: 8px;">❌ Couldn't understand long-range dependencies</p>
+                    </div>
+                    <h3 style="margin-top: 15px;">With Attention</h3>
+                    <div class="success-box">
+                        <p>Transformers: "it" = look at ALL previous words, decide which matters</p>
+                        <p style="margin-top: 8px;">✅ Understands context perfectly</p>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Self-Attention Mechanism -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>🔍 Self-Attention: The Magic Formula</h2>
+                    <h3>How It Works (Simplified)</h3>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Step 1: Create Q, K, V</h4>
+                            <p>For each word, create 3 vectors:</p>
+                            <ul style="margin-top: 10px;">
+                                <li><strong>Query (Q):</strong> "What am I looking for?"</li>
+                                <li><strong>Key (K):</strong> "What do I contain?"</li>
+                                <li><strong>Value (V):</strong> "What info do I provide?"</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Step 2: Calculate Scores</h4>
+                            <p>Compare Query with all Keys:</p>
+                            <div class="math-block" style="margin-top: 10px;">
+                                Score = Q · K
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Higher score = more relevant</p>
+                        </div>
+                        <div class="card">
+                            <h4>Step 3: Softmax</h4>
+                            <p>Convert scores to probabilities:</p>
+                            <div class="math-block" style="margin-top: 10px;">
+                                Attention Weights = softmax(Scores)
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Sum to 1.0</p>
+                        </div>
+                        <div class="card">
+                            <h4>Step 4: Weighted Sum</h4>
+                            <p>Combine Values using weights:</p>
+                            <div class="math-block" style="margin-top: 10px;">
+                                Output = Σ(Weights × Values)
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Final representation</p>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Intuition:</strong> Every word asks "Who's relevant to me?" and combines info from those words!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 7: Multi-Head Attention -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>🎭 Multi-Head Attention</h2>
+                    <div class="highlight">
+                        <h3>Why Multiple "Heads"?</h3>
+                        <p style="font-size: 1.2em;">Different heads learn different relationships!</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Example: Analyzing "The cat sat on the mat"</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>Head 1: Subject-Verb</h4>
+                            <p style="margin-top: 10px;">Focuses on:</p>
+                            <div class="visual-block" style="margin-top: 10px;">
+                                <p><strong>cat</strong> ↔ <strong>sat</strong></p>
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Learns: Who did the action?</p>
+                        </div>
+                        <div class="card">
+                            <h4>Head 2: Prepositions</h4>
+                            <p style="margin-top: 10px;">Focuses on:</p>
+                            <div class="visual-block" style="margin-top: 10px;">
+                                <p><strong>sat</strong> ↔ <strong>on</strong> ↔ <strong>mat</strong></p>
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Learns: Spatial relationships</p>
+                        </div>
+                        <div class="card">
+                            <h4>Head 3: Determiners</h4>
+                            <p style="margin-top: 10px;">Focuses on:</p>
+                            <div class="visual-block" style="margin-top: 10px;">
+                                <p><strong>the</strong> ↔ <strong>cat</strong></p>
+                                <p><strong>the</strong> ↔ <strong>mat</strong></p>
+                            </div>
+                            <p style="font-size: 0.95em; margin-top: 8px;">Learns: Article-noun pairs</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Typical Setup:</strong> GPT-3 has 96 attention heads per layer! Each specializes in different linguistic patterns.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 8: Positional Encoding -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>📍 Positional Encoding: Word Order Matters</h2>
+                    <h3>The Problem</h3>
+                    <div class="warning-box">
+                        <p><strong>Attention alone has NO sense of order!</strong></p>
+                        <p style="margin-top: 10px;">"Dog bites man" and "Man bites dog" would look the same!</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">The Solution: Add Position Information</h3>
+                    <div class="two-column" style="margin-top: 15px;">
+                        <div class="box">
+                            <h4>Without Position</h4>
+                            <div style="margin-top: 15px;">
+                                <p>Word: [0.2, 0.5, 0.8]</p>
+                                <p style="margin-top: 5px;">Position: ???</p>
+                            </div>
+                        </div>
+                        <div class="box">
+                            <h4>With Position Encoding</h4>
+                            <div style="margin-top: 15px;">
+                                <p>Word: [0.2, 0.5, 0.8]</p>
+                                <p>Position: [0.1, 0.0, 0.3]</p>
+                                <p style="margin-top: 5px; font-weight: bold;">Final: [0.3, 0.5, 1.1]</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 20px;">
+                        <h3>How It Works</h3>
+                        <ul style="margin-top: 10px;">
+                            <li><strong>Sinusoidal Encoding:</strong> Use sine/cosine waves of different frequencies</li>
+                            <li><strong>Learned Encoding:</strong> Let the model learn position patterns</li>
+                            <li><strong>Result:</strong> Each position gets a unique "signature"</li>
+                        </ul>
+                    </div>
+                    <div class="tip-box" style="margin-top: 15px;">
+                        <p><strong>💡 Key Insight:</strong> Position encoding lets transformers understand "first word", "last word", "middle word" etc.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Complete Transformer Block -->
+                <div class="slide">
+                    <span class="section-badge">2.1 Transformer Architecture</span>
+                    <h2>🧱 Complete Transformer Block</h2>
+                    <div class="diagram">
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #2196f3;">
+                            <p style="font-weight: bold; color: #1976d2;">Input Embeddings + Positional Encoding</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #ff9800;">
+                            <p style="font-weight: bold; color: #f57c00;">Multi-Head Self-Attention</p>
+                            <p style="font-size: 0.9em;">Look at all other tokens</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #f3e5f5; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #9c27b0;">
+                            <p style="font-weight: bold; color: #7b1fa2;">Add & Normalize</p>
+                            <p style="font-size: 0.9em;">Residual connection + Layer Norm</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #4caf50;">
+                            <p style="font-weight: bold; color: #388e3c;">Feed Forward Network</p>
+                            <p style="font-size: 0.9em;">2-layer neural network</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #f3e5f5; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #9c27b0;">
+                            <p style="font-weight: bold; color: #7b1fa2;">Add & Normalize</p>
+                            <p style="font-size: 0.9em;">Another residual + Layer Norm</p>
+                        </div>
+                        <div class="arrow-right">↓</div>
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 10px 0; border: 2px solid #2196f3;">
+                            <p style="font-weight: bold; color: #1976d2;">Output (to next layer)</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🔄 This block repeats 12-96 times!</strong> GPT-3: 96 layers, GPT-4: estimated 120+ layers</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: KEY LLM TYPES -->
+
+                <!-- Slide 10: LLM Landscape -->
+                <div class="slide">
+                    <span class="section-badge">2.2 Key LLM Types</span>
+                    <h2>🌍 The LLM Landscape</h2>
+                    <h3>Three Main Architecture Families</h3>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="card" style="border-top: 4px solid #4285f4;">
+                            <h4 style="color: #4285f4;">Encoder-Only</h4>
+                            <p style="font-weight: bold; margin-top: 10px;">Example: BERT</p>
+                            <p style="margin-top: 10px;">Best for:</p>
+                            <ul style="margin-top: 8px; font-size: 0.95em;">
+                                <li>Classification</li>
+                                <li>Understanding text</li>
+                                <li>Question answering</li>
+                                <li>Named entity recognition</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-top: 4px solid #34a853;">
+                            <h4 style="color: #34a853;">Decoder-Only</h4>
+                            <p style="font-weight: bold; margin-top: 10px;">Example: GPT, LLaMA</p>
+                            <p style="margin-top: 10px;">Best for:</p>
+                            <ul style="margin-top: 8px; font-size: 0.95em;">
+                                <li>Text generation</li>
+                                <li>Creative writing</li>
+                                <li>Code generation</li>
+                                <li>Conversations</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="border-top: 4px solid #fbbc04;">
+                            <h4 style="color: #fbbc04;">Encoder-Decoder</h4>
+                            <p style="font-weight: bold; margin-top: 10px;">Example: T5, BART</p>
+                            <p style="margin-top: 10px;">Best for:</p>
+                            <ul style="margin-top: 8px; font-size: 0.95em;">
+                                <li>Translation</li>
+                                <li>Summarization</li>
+                                <li>Text-to-text tasks</li>
+                                <li>Question generation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 Today's Focus:</strong> We'll dive deep into the most popular ones used in GenAI applications!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 11: GPT Architecture -->
+                <div class="slide">
+                    <span class="section-badge">2.2 Key LLM Types</span>
+                    <h2>🤖 GPT: Generative Pre-trained Transformer</h2>
+                    <div class="highlight">
+                        <h3>Core Idea: Predict the Next Word</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">Given: "The cat sat on the ___"</p>
+                        <p style="font-size: 1.2em;">Predict: "mat" (or "chair", "floor", etc.)</p>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Type:</strong> Decoder-only</li>
+                                <li><strong>Attention:</strong> Causal (left-to-right)</li>
+                                <li><strong>Training:</strong> Next token prediction</li>
+                                <li><strong>Direction:</strong> Forward only</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Autoregressive generation</li>
+                                <li>Can't see future words</li>
+                                <li>Excellent at generation</li>
+                                <li>Zero-shot learning</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">The GPT Evolution</h3>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th>Model</th>
+                            <th>Parameters</th>
+                            <th>Year</th>
+                            <th>Key Feature</th>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-1</strong></td>
+                            <td>117M</td>
+                            <td>2018</td>
+                            <td>Proof of concept</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-2</strong></td>
+                            <td>1.5B</td>
+                            <td>2019</td>
+                            <td>"Too dangerous to release"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-3</strong></td>
+                            <td>175B</td>
+                            <td>2020</td>
+                            <td>Few-shot learning breakthrough</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-4</strong></td>
+                            <td>~1.7T*</td>
+                            <td>2023</td>
+                            <td>Multimodal, reasoning</td>
+                        </tr>
+                    </table>
+                    <p style="font-size: 0.9em; margin-top: 5px;">*Estimated, not officially confirmed</p>
+                </div>
+
+                <!-- Slide 12: BERT Architecture -->
+                <div class="slide">
+                    <span class="section-badge">2.2 Key LLM Types</span>
+                    <h2>📖 BERT: Bidirectional Encoder Representations</h2>
+                    <div class="highlight">
+                        <h3>Core Idea: Fill in the Blank</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">Given: "The cat [MASK] on the mat"</p>
+                        <p style="font-size: 1.2em;">Predict: "sat"</p>
+                        <p style="font-size: 1em; margin-top: 8px; font-style: italic;">Can see words BEFORE and AFTER the blank!</p>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>Architecture</h4>
+                            <ul>
+                                <li><strong>Type:</strong> Encoder-only</li>
+                                <li><strong>Attention:</strong> Bidirectional</li>
+                                <li><strong>Training:</strong> Masked Language Model</li>
+                                <li><strong>Direction:</strong> Both ways ⟷</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>Key Features</h4>
+                            <ul>
+                                <li>Sees full context</li>
+                                <li>Better understanding</li>
+                                <li>Not for generation</li>
+                                <li>Great for classification</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">GPT vs BERT: The Key Difference</h3>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="card" style="background: #e3f2fd;">
+                            <h4 style="color: #1976d2;">GPT (Causal Attention)</h4>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>"The cat sat on the"</p>
+                                <p style="margin-top: 10px; font-weight: bold;">Can only look ← left</p>
+                                <p style="margin-top: 5px;">Predicts next word</p>
+                            </div>
+                        </div>
+                        <div class="card" style="background: #e8f5e9;">
+                            <h4 style="color: #388e3c;">BERT (Bidirectional)</h4>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>"The cat [MASK] on the mat"</p>
+                                <p style="margin-top: 10px; font-weight: bold;">Looks ← left and right →</p>
+                                <p style="margin-top: 5px;">Understands full sentence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 13: LLaMA and Open Source -->
+                <div class="slide">
+                    <span class="section-badge">2.2 Key LLM Types</span>
+                    <h2>🦙 LLaMA: Open Source Revolution</h2>
+                    <div class="highlight">
+                        <h3>Meta's LLaMA (Large Language Model Meta AI)</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">Open-source alternative to GPT, designed for efficiency</p>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>What Makes LLaMA Special?</h4>
+                            <ul>
+                                <li><strong>Open weights:</strong> Anyone can use/modify</li>
+                                <li><strong>Efficient:</strong> Smaller but competitive</li>
+                                <li><strong>Decoder-only:</strong> Like GPT architecture</li>
+                                <li><strong>Research-friendly:</strong> Democratizes AI</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>LLaMA Family</h4>
+                            <ul>
+                                <li><strong>LLaMA 1:</strong> 7B, 13B, 33B, 65B (2023)</li>
+                                <li><strong>LLaMA 2:</strong> 7B, 13B, 70B (2023)</li>
+                                <li><strong>LLaMA 3:</strong> 8B, 70B, 405B (2024)</li>
+                                <li><strong>Commercial use:</strong> Allowed!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Why Open Source Matters</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>🔬 Research</h4>
+                            <p style="margin-top: 10px;">Scientists can study how models work</p>
+                        </div>
+                        <div class="card">
+                            <h4>💰 Cost</h4>
+                            <p style="margin-top: 10px;">Run on your own hardware, no API fees</p>
+                        </div>
+                        <div class="card">
+                            <h4>🛠️ Customization</h4>
+                            <p style="margin-top: 10px;">Fine-tune for specific domains</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Impact:</strong> LLaMA sparked an explosion of open-source models: Alpaca, Vicuna, Mistral, and hundreds more!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 14: Model Comparison -->
+                <div class="slide">
+                    <span class="section-badge">2.2 Key LLM Types</span>
+                    <h2>⚖️ Comparing Major LLM Types</h2>
+                    <table>
+                        <tr>
+                            <th>Feature</th>
+                            <th>GPT</th>
+                            <th>BERT</th>
+                            <th>LLaMA</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Architecture</strong></td>
+                            <td>Decoder-only</td>
+                            <td>Encoder-only</td>
+                            <td>Decoder-only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Attention</strong></td>
+                            <td>Causal (left-to-right)</td>
+                            <td>Bidirectional</td>
+                            <td>Causal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best Use</strong></td>
+                            <td>Text generation</td>
+                            <td>Understanding/Classification</td>
+                            <td>Text generation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Training Task</strong></td>
+                            <td>Next token prediction</td>
+                            <td>Masked language model</td>
+                            <td>Next token prediction</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Generation?</strong></td>
+                            <td>✅ Excellent</td>
+                            <td>❌ Not designed for it</td>
+                            <td>✅ Excellent</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Understanding?</strong></td>
+                            <td>✅ Good</td>
+                            <td>✅ Excellent</td>
+                            <td>✅ Good</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open Source?</strong></td>
+                            <td>❌ No (API only)</td>
+                            <td>✅ Yes</td>
+                            <td>✅ Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Example Apps</strong></td>
+                            <td>ChatGPT, Copilot</td>
+                            <td>Search engines, QA</td>
+                            <td>Ollama, local chatbots</td>
+                        </tr>
+                    </table>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Quick Guide:</strong> Need generation? → GPT/LLaMA. Need understanding? → BERT. Need both? → Use different models for different tasks!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: TRAINING METHODOLOGIES -->
+
+                <!-- Slide 15: Training Overview -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>🎓 How LLMs Learn</h2>
+                    <div class="diagram">
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 15px 0; border: 3px solid #2196f3;">
+                            <h3 style="color: #1976d2; margin-bottom: 10px;">Phase 1: Pre-training</h3>
+                            <p>Learn language from massive text</p>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Billions of words, weeks of training</p>
+                        </div>
+                        <div class="arrow-right" style="font-size: 2em;">↓</div>
+                        <div style="background: #fff3e0; padding: 20px; border-radius: 10px; margin: 15px 0; border: 3px solid #ff9800;">
+                            <h3 style="color: #f57c00; margin-bottom: 10px;">Phase 2: Fine-tuning</h3>
+                            <p>Adapt to specific tasks</p>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Task-specific data, hours to days</p>
+                        </div>
+                        <div class="arrow-right" style="font-size: 2em;">↓</div>
+                        <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin: 15px 0; border: 3px solid #4caf50;">
+                            <h3 style="color: #388e3c; margin-bottom: 10px;">Phase 3: Alignment (Optional)</h3>
+                            <p>Make it helpful, harmless, honest</p>
+                            <p style="font-size: 0.95em; margin-top: 5px;">Human feedback, days to weeks</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Result:</strong> A powerful model that understands language AND follows instructions!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 16: Pre-training Deep Dive -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>📚 Pre-training: Learning Language</h2>
+                    <h3>What is Pre-training?</h3>
+                    <div class="highlight">
+                        <p style="font-size: 1.2em;">Learning general language patterns from massive amounts of text WITHOUT specific task labels</p>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>Training Data</h4>
+                            <ul>
+                                <li>Books, articles, websites</li>
+                                <li>Common Crawl (web scrape)</li>
+                                <li>Wikipedia, Reddit</li>
+                                <li>GitHub code (for coding models)</li>
+                                <li><strong>Total:</strong> Trillions of tokens</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>Training Objective</h4>
+                            <ul>
+                                <li><strong>GPT:</strong> Predict next word</li>
+                                <li><strong>BERT:</strong> Predict masked words</li>
+                                <li>Self-supervised (no labels needed)</li>
+                                <li>Learns grammar, facts, reasoning</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">The Scale of Pre-training</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <div class="big-number">175B</div>
+                            <p style="text-align: center;">Parameters (GPT-3)</p>
+                        </div>
+                        <div class="card">
+                            <div class="big-number">300B</div>
+                            <p style="text-align: center;">Tokens trained on</p>
+                        </div>
+                        <div class="card">
+                            <div class="big-number">$4.6M</div>
+                            <p style="text-align: center;">Estimated cost (GPT-3)</p>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <p><strong>⚠️ Reality Check:</strong> Pre-training from scratch requires massive compute (thousands of GPUs) and millions of dollars. Most developers fine-tune existing models!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 17: Fine-tuning Deep Dive -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>🎯 Fine-tuning: Specialization</h2>
+                    <h3>What is Fine-tuning?</h3>
+                    <div class="highlight">
+                        <p style="font-size: 1.2em;">Taking a pre-trained model and adapting it to YOUR specific task with YOUR data</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Types of Fine-tuning</h3>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>Full Fine-tuning</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Update ALL model weights</li>
+                                <li>Most powerful but expensive</li>
+                                <li>Requires significant compute</li>
+                                <li>Risk of catastrophic forgetting</li>
+                            </ul>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>🔄 All 175B parameters change</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h4>Parameter-Efficient (LoRA, Adapters)</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Update SMALL subset of weights</li>
+                                <li>Much cheaper and faster</li>
+                                <li>Works on consumer GPUs</li>
+                                <li>Preserves general knowledge</li>
+                            </ul>
+                            <div class="visual-block" style="margin-top: 15px;">
+                                <p>🎯 Only ~1% of parameters change</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Fine-tuning Examples</h3>
+                    <div class="two-column" style="margin-top: 15px;">
+                        <div class="box">
+                            <h4>Medical Chatbot</h4>
+                            <p style="margin-top: 10px;">Base: GPT-3</p>
+                            <p>+ Medical Q&A dataset</p>
+                            <p>= MedPaLM</p>
+                        </div>
+                        <div class="box">
+                            <h4>Code Assistant</h4>
+                            <p style="margin-top: 10px;">Base: GPT-3</p>
+                            <p>+ GitHub code</p>
+                            <p>= GitHub Copilot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 18: Instruction Fine-tuning -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>📝 Instruction Fine-tuning</h2>
+                    <div class="highlight">
+                        <h3>Teaching Models to Follow Instructions</h3>
+                        <p style="margin-top: 10px; font-size: 1.1em;">Pre-trained models complete text. Instruction-tuned models follow commands!</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Before vs After Instruction Tuning</h3>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="card" style="background: #ffebee;">
+                            <h4 style="color: #c62828;">❌ Before (Base Model)</h4>
+                            <div class="box" style="margin-top: 15px;">
+                                <p><strong>Prompt:</strong> "Translate to French: Hello"</p>
+                                <p style="margin-top: 10px;"><strong>Output:</strong> "Translate to Spanish: Hola Translate to German..."</p>
+                                <p style="margin-top: 10px; font-size: 0.95em; font-style: italic;">Just continues the pattern!</p>
+                            </div>
+                        </div>
+                        <div class="card" style="background: #e8f5e9;">
+                            <h4 style="color: #2e7d32;">✅ After (Instruction-Tuned)</h4>
+                            <div class="box" style="margin-top: 15px;">
+                                <p><strong>Prompt:</strong> "Translate to French: Hello"</p>
+                                <p style="margin-top: 10px;"><strong>Output:</strong> "Bonjour"</p>
+                                <p style="margin-top: 10px; font-size: 0.95em; font-style: italic;">Follows the instruction!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Training Data Format</h3>
+                    <div class="box" style="margin-top: 15px;">
+                        <p style="font-family: monospace; font-size: 1.1em;">
+                            <strong>Instruction:</strong> Summarize this article in 2 sentences<br>
+                            <strong>Input:</strong> [Long article text]<br>
+                            <strong>Output:</strong> [2-sentence summary]
+                        </p>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Result:</strong> Models like ChatGPT, Claude, and others that helpfully respond to your requests!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 19: RLHF -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>🎭 RLHF: Learning from Human Feedback</h2>
+                    <div class="highlight">
+                        <h3>Reinforcement Learning from Human Feedback</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;">The secret sauce behind ChatGPT's helpfulness</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">The RLHF Process</h3>
+                    <div class="timeline" style="margin-top: 20px;">
+                        <div class="timeline-item">
+                            <h4 style="color: #667eea;">Step 1: Collect Comparisons</h4>
+                            <p>Humans rank multiple model outputs: "Which response is better?"</p>
+                            <div class="box" style="margin-top: 10px;">
+                                <p style="font-size: 0.95em;"><strong>Prompt:</strong> "Explain quantum computing"</p>
+                                <p style="margin-top: 5px;">Response A: ⭐⭐⭐⭐⭐ (clear, accurate)</p>
+                                <p>Response B: ⭐⭐ (confusing, wrong)</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 style="color: #667eea;">Step 2: Train Reward Model</h4>
+                            <p>Learn to predict which outputs humans prefer</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 style="color: #667eea;">Step 3: Optimize with RL</h4>
+                            <p>Fine-tune model to maximize reward (human preference)</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 style="color: #667eea;">Step 4: Iterate</h4>
+                            <p>Collect more feedback, improve continuously</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Impact:</strong> RLHF makes models helpful, harmless, and honest. It's why ChatGPT refuses harmful requests!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 20: Training Pipeline Summary -->
+                <div class="slide">
+                    <span class="section-badge">2.3 Training Methodologies</span>
+                    <h2>🏭 Complete Training Pipeline</h2>
+                    <div class="diagram">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                            <div style="flex: 1; background: #e3f2fd; padding: 20px; border-radius: 10px; border: 3px solid #2196f3;">
+                                <h4 style="color: #1976d2; text-align: center;">Pre-training</h4>
+                                <p style="text-align: center; margin-top: 10px;">📚 Trillions of tokens</p>
+                                <p style="text-align: center;">⏱️ Weeks/months</p>
+                                <p style="text-align: center;">💰 $Millions</p>
+                                <p style="text-align: center; margin-top: 10px; font-weight: bold;">→ Base Model</p>
+                            </div>
+                            <div class="arrow-right" style="font-size: 2em; margin: 0 20px;">→</div>
+                            <div style="flex: 1; background: #fff3e0; padding: 20px; border-radius: 10px; border: 3px solid #ff9800;">
+                                <h4 style="color: #f57c00; text-align: center;">Supervised Fine-tuning</h4>
+                                <p style="text-align: center; margin-top: 10px;">📝 Thousands of examples</p>
+                                <p style="text-align: center;">⏱️ Hours/days</p>
+                                <p style="text-align: center;">💰 $Thousands</p>
+                                <p style="text-align: center; margin-top: 10px; font-weight: bold;">→ Task Model</p>
+                            </div>
+                            <div class="arrow-right" style="font-size: 2em; margin: 0 20px;">→</div>
+                            <div style="flex: 1; background: #e8f5e9; padding: 20px; border-radius: 10px; border: 3px solid #4caf50;">
+                                <h4 style="color: #388e3c; text-align: center;">RLHF</h4>
+                                <p style="text-align: center; margin-top: 10px;">👥 Human preferences</p>
+                                <p style="text-align: center;">⏱️ Days/weeks</p>
+                                <p style="text-align: center;">💰 $Tens of thousands</p>
+                                <p style="text-align: center; margin-top: 10px; font-weight: bold;">→ Aligned Model</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 30px;">What Can YOU Do?</h3>
+                    <div class="two-column" style="margin-top: 15px;">
+                        <div class="box" style="background: #ffebee;">
+                            <h4 style="color: #c62828;">❌ Usually Not Feasible</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Pre-training from scratch</li>
+                                <li>Training 100B+ models</li>
+                                <li>Full fine-tuning large models</li>
+                            </ul>
+                        </div>
+                        <div class="box" style="background: #e8f5e9;">
+                            <h4 style="color: #2e7d32;">✅ Totally Possible!</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>LoRA fine-tuning</li>
+                                <li>Instruction tuning smaller models</li>
+                                <li>Using open-source models</li>
+                                <li>Prompt engineering</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 21: Key Takeaways -->
+                <div class="slide">
+                    <h2>🎯 Key Takeaways</h2>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>🏗️ Transformers</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Self-attention mechanism</li>
+                                <li>Parallel processing</li>
+                                <li>Positional encoding</li>
+                                <li>Multi-head attention</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🤖 LLM Types</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>GPT: Generation master</li>
+                                <li>BERT: Understanding expert</li>
+                                <li>LLaMA: Open-source hero</li>
+                                <li>Choose based on task</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🎓 Training</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Pre-training: Learn language</li>
+                                <li>Fine-tuning: Specialize</li>
+                                <li>RLHF: Align with humans</li>
+                                <li>You can fine-tune too!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>🔥 The Big Picture</h3>
+                        <p style="font-size: 1.3em; margin-top: 15px;">
+                            Transformers revolutionized NLP → Led to GPT/BERT/LLaMA → Trained on massive data → Fine-tuned for specific tasks → Aligned with human values → Powers ChatGPT, Claude, and everything you'll build!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 22: Real-World Applications -->
+                <div class="slide">
+                    <h2>🌍 Real-World Impact</h2>
+                    <h3>These Architectures Power:</h3>
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>💬 Conversational AI</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>ChatGPT (GPT-4)</li>
+                                <li>Claude (Transformer-based)</li>
+                                <li>Gemini (Google)</li>
+                                <li>Customer service bots</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>💻 Code Generation</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>GitHub Copilot</li>
+                                <li>Amazon CodeWhisperer</li>
+                                <li>Cursor AI</li>
+                                <li>Replit Ghostwriter</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>🔍 Search & Understanding</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Google Search (BERT)</li>
+                                <li>Bing Chat</li>
+                                <li>Perplexity AI</li>
+                                <li>Semantic search</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>📝 Content Creation</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Jasper AI</li>
+                                <li>Copy.ai</li>
+                                <li>Notion AI</li>
+                                <li>Writing assistants</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 25px;">
+                        <p><strong>🎯 Your Future:</strong> With this knowledge, you can build the NEXT generation of AI applications!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 23: Practice Exercise -->
+                <div class="slide">
+                    <h2>💪 Understanding Check</h2>
+                    <div class="warning-box">
+                        <h3>Quick Quiz: Test Your Knowledge</h3>
+                        <ol style="font-size: 1.1em; margin: 15px 0 15px 25px;">
+                            <li style="margin-bottom: 15px;">
+                                <strong>What's the main advantage of transformers over RNNs?</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px; font-style: italic;">Hint: Think about parallel processing</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Why can't BERT generate text like GPT?</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px; font-style: italic;">Hint: Think about attention direction</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>What's the difference between pre-training and fine-tuning?</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px; font-style: italic;">Hint: Think about data and objectives</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>How does multi-head attention help?</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px; font-style: italic;">Hint: Different relationships</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="tip-box" style="margin-top: 25px;">
+                        <p><strong>💡 Discussion:</strong> We'll go through these together. No wrong answers—this is about understanding!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 24: Hands-on Activity -->
+                <div class="slide">
+                    <h2>🔬 Mini Lab Activity</h2>
+                    <div class="highlight">
+                        <h3>Exploring Attention in Action</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;">Visit: <strong>https://transformer.huggingface.co/</strong></p>
+                    </div>
+                    <h3 style="margin-top: 25px;">What to Do:</h3>
+                    <div class="box" style="margin-top: 15px;">
+                        <ol style="font-size: 1.1em;">
+                            <li style="margin-bottom: 15px;">
+                                <strong>Try different sentences</strong>
+                                <p style="margin-top: 5px;">Example: "The animal didn't cross the street because it was too tired."</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Observe attention patterns</strong>
+                                <p style="margin-top: 5px;">Which words does "it" attend to most?</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Experiment with ambiguous pronouns</strong>
+                                <p style="margin-top: 5px;">Does the model understand context correctly?</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Compare different attention heads</strong>
+                                <p style="margin-top: 5px;">Do different heads focus on different relationships?</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Goal:</strong> Develop intuition for how attention mechanisms actually work in practice!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 25: Next Steps -->
+                <div class="slide">
+                    <h2>📚 Resources & Next Steps</h2>
+                    <div class="two-column">
+                        <div class="box">
+                            <h4>📖 Must-Read Papers</h4>
+                            <ul>
+                                <li><strong>"Attention Is All You Need"</strong> (2017) - The original transformer paper</li>
+                                <li><strong>"BERT: Pre-training..."</strong> (2018) - Understanding BERT</li>
+                                <li><strong>"Language Models are Few-Shot..."</strong> (2020) - GPT-3 paper</li>
+                                <li><strong>"LLaMA: Open and Efficient..."</strong> (2023)</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🎯 Interactive Resources</h4>
+                            <ul>
+                                <li><strong>The Illustrated Transformer</strong> (Jay Alammar's blog)</li>
+                                <li><strong>Hugging Face Course</strong> (free NLP course)</li>
+                                <li><strong>3Blue1Brown</strong> (Attention video)</li>
+                                <li><strong>Andrej Karpathy's YouTube</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>📅 Coming Next</h3>
+                        <p style="font-size: 1.3em; margin: 15px 0;">
+                            🎨 <strong>Unit 3: Prompt Engineering Fundamentals</strong>
+                        </p>
+                        <ul style="font-size: 1.2em;">
+                            <li>How to write effective prompts</li>
+                            <li>Zero-shot and few-shot learning</li>
+                            <li>Chain-of-thought prompting</li>
+                            <li>Building your first prompt library</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 26: Assignment -->
+                <div class="slide">
+                    <h2>📝 Homework Assignment</h2>
+                    <div class="warning-box">
+                        <h3>Assignment: LLM Architecture Analysis</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;"><strong>Due:</strong> Next class</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Tasks:</h3>
+                    <div class="box" style="margin-top: 15px;">
+                        <ol style="font-size: 1.1em;">
+                            <li style="margin-bottom: 15px;">
+                                <strong>Compare GPT vs BERT</strong>
+                                <p style="margin-top: 5px;">Create a diagram showing their architectural differences. Include attention mechanisms, training objectives, and best use cases.</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Research a Specific Model</strong>
+                                <p style="margin-top: 5px;">Choose one: GPT-4, Claude, LLaMA 3, Gemini, or Mistral. Write 1 page about its architecture, training, and unique features.</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Attention Visualization</strong>
+                                <p style="margin-top: 5px;">Use the Hugging Face transformer tool. Take screenshots of 3 interesting attention patterns and explain what they show.</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Reflection (500 words)</strong>
+                                <p style="margin-top: 5px;">How might you use fine-tuning in your future projects? What domain would you specialize a model for?</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Bonus:</strong> Try using an open-source model locally with Ollama. Document your experience!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 27: Q&A -->
+                <div class="slide">
+                    <h2>❓ Questions?</h2>
+                    <div class="highlight" style="margin-top: 80px; text-align: center; padding: 60px;">
+                        <h3 style="font-size: 3em; margin-bottom: 40px;">Let's Discuss!</h3>
+                        <p style="font-size: 1.5em;">
+                            Any questions about:
+                        </p>
+                        <ul style="font-size: 1.3em; text-align: left; max-width: 700px; margin: 30px auto;">
+                            <li>Transformer architecture or attention?</li>
+                            <li>Differences between GPT, BERT, LLaMA?</li>
+                            <li>Pre-training vs fine-tuning?</li>
+                            <li>How to apply this in your projects?</li>
+                            <li>Anything else about LLMs?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 28: Thank You -->
+                <div class="slide title-slide">
+                    <h1>Thank You! 🎉</h1>
+                    <p style="font-size: 1.4em; margin-top: 30px;">You now understand how modern AI works!</p>
+                    <p style="font-size: 1.4em;">This knowledge is the foundation for everything we'll build</p>
+                    <div style="margin-top: 80px; font-size: 1.2em; opacity: 0.9;">
+                        <p>📧 Questions? Office hours or email me!</p>
+                        <p style="margin-top: 15px;">🔬 Complete the assignment!</p>
+                        <p style="margin-top: 15px;">🎨 Next: Prompt Engineering - where the magic happens!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">28</span>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+                <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+            </div>
+        </main>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+
+</body>
+</html>

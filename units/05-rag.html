@@ -1,0 +1,1416 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrieval Augmented Generation (RAG)</title>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body>
+<div class="course-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>GenAI Mastery</h2>
+            <ul class="unit-list">
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="01-python-fundamentals.html">1. Python Fundamentals</a></li>
+                <li><a href="02-llm-foundations.html">2. Foundations of LLMs</a></li>
+                <li><a href="03-prompt-engineering.html">3. Prompt Engineering</a></li>
+                <li><a href="04-langchain.html">4. LangChain</a></li>
+                <li><a href="05-rag.html" class="active">5. Retrieval Augmented Generation</a></li>
+                <li><a href="06-ethical-ai.html">6. Ethical & Responsible AI</a></li>
+                <li><a href="07-advanced-genai.html">7. Advanced Topics</a></li>
+            </ul>
+        </aside>
+    <!-- Main presentation area -->
+        <main class="main-content">
+            <div class="presentation-container">
+                <!-- Slide 1: Title -->
+                <div class="slide active title-slide">
+                    <h1>🔍 Retrieval Augmented Generation</h1>
+                    <p>Unit 5: The Secret Sauce of Modern AI</p>
+                    <p style="margin-top: 30px; font-size: 1.2em;">Building Context-Aware LLM Systems</p>
+                </div>
+
+                <!-- Slide 2: Unit Overview -->
+                <div class="slide">
+                    <h2>📚 What is RAG and Why Does It Matter?</h2>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>The Problem with Plain LLMs</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            LLMs have <strong>knowledge cutoff dates</strong> and don't know about <strong>your private data</strong>
+                        </p>
+                    </div>
+                    <div class="comparison-box" style="margin-top: 25px;">
+                        <div class="error-box">
+                            <h4 style="color: #c53030;">❌ Without RAG</h4>
+                            <p style="margin-top: 10px;"><strong>Q:</strong> "What's in our Q3 2024 financial report?"</p>
+                            <p style="margin-top: 8px;"><strong>A:</strong> "I don't have access to your company's financial reports."</p>
+                        </div>
+                        <div class="vs-text">→</div>
+                        <div class="success-box">
+                            <h4 style="color: #22543d;">✅ With RAG</h4>
+                            <p style="margin-top: 10px;"><strong>Q:</strong> "What's in our Q3 2024 financial report?"</p>
+                            <p style="margin-top: 8px;"><strong>A:</strong> "According to your Q3 report, revenue increased 23% to $5.2M..."</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 25px;">
+                        <p><strong>🎯 RAG = Give LLMs access to external knowledge without retraining!</strong></p>
+                    </div>
+                </div>
+
+                <!-- Slide 3: RAG Introduction -->
+                <div class="slide">
+                    <span class="section-badge">5.1 Introduction to RAG</span>
+                    <h2>🎯 What is RAG?</h2>
+                    <div class="highlight">
+                        <h3>Retrieval Augmented Generation</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Retrieve</strong> relevant information from external sources →<br>
+                            <strong>Augment</strong> the prompt with this context →<br>
+                            <strong>Generate</strong> accurate, grounded responses
+                        </p>
+                    </div>
+                    <div class="diagram" style="margin-top: 25px;">
+                        <h4>Basic RAG Flow</h4>
+                        <div class="flow-diagram" style="margin-top: 20px; flex-direction: column;">
+                            <div class="flow-box" style="width: 100%; background: #e3f2fd;">
+                                <strong>1. User Query</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px;">"What's our vacation policy?"</p>
+                            </div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                            <div class="flow-box" style="width: 100%; background: #fff3e0;">
+                                <strong>2. Retrieve Relevant Documents</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px;">Search knowledge base for vacation policy</p>
+                            </div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                            <div class="flow-box" style="width: 100%; background: #f3e5f5;">
+                                <strong>3. Augment Prompt</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px;">Context: [vacation policy text] + Question</p>
+                            </div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                            <div class="flow-box" style="width: 100%; background: #f0fff4;">
+                                <strong>4. Generate Answer</strong>
+                                <p style="font-size: 0.95em; margin-top: 5px;">"Employees receive 15 days PTO annually..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: Why RAG -->
+                <div class="slide">
+                    <span class="section-badge">5.1 Introduction to RAG</span>
+                    <h2>💡 Why RAG Over Fine-tuning?</h2>
+                    <table>
+                        <tr>
+                            <th>Aspect</th>
+                            <th>Fine-tuning</th>
+                            <th>RAG</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Cost</strong></td>
+                            <td>💰💰💰 High (retraining)</td>
+                            <td>💰 Low (just retrieval)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Update Speed</strong></td>
+                            <td>🐌 Slow (retrain needed)</td>
+                            <td>⚡ Instant (update docs)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Knowledge Source</strong></td>
+                            <td>Baked into weights</td>
+                            <td>External, auditable</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Accuracy</strong></td>
+                            <td>Can hallucinate</td>
+                            <td>Grounded in sources</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transparency</strong></td>
+                            <td>Black box</td>
+                            <td>Can cite sources</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>Behavior/style changes</td>
+                            <td>Knowledge/facts</td>
+                        </tr>
+                    </table>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Best of Both Worlds:</strong> Fine-tune for behavior + RAG for knowledge = powerful combination!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: TOKENS -->
+
+                <!-- Slide 5: Understanding Tokens -->
+                <div class="slide">
+                    <span class="section-badge">5.2 Understanding Tokens</span>
+                    <h2>🔤 What Are Tokens?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            <strong>Tokens</strong> = The basic units LLMs process. Not exactly words—subword pieces!
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Tokenization Examples</h3>
+                    <div class="vector-visual">
+                        <p><strong>Text:</strong> "Hello, how are you?"</p>
+                        <p style="margin-top: 10px;"><strong>Tokens:</strong> ["Hello", ",", " how", " are", " you", "?"]</p>
+                        <p style="margin-top: 5px;"><strong>Count:</strong> 6 tokens</p>
+                    </div>
+                    <div class="vector-visual">
+                        <p><strong>Text:</strong> "Supercalifragilisticexpialidocious"</p>
+                        <p style="margin-top: 10px;"><strong>Tokens:</strong> ["Super", "cal", "ifrag", "ilistic", "exp", "ial", "idoc", "ious"]</p>
+                        <p style="margin-top: 5px;"><strong>Count:</strong> 8 tokens (long word = more tokens!)</p>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Rule of Thumb:</strong> 1 token ≈ 0.75 words in English. 100 words ≈ 133 tokens</p>
+                    </div>
+                </div>
+
+                <!-- Slide 6: Token Limitations -->
+                <div class="slide">
+                    <span class="section-badge">5.2 Understanding Tokens</span>
+                    <h2>⚠️ Token Limitations & Context Windows</h2>
+                    <h3>Context Window Sizes</h3>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <th>Model</th>
+                            <th>Context Window</th>
+                            <th>Equivalent</th>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-3.5</strong></td>
+                            <td>4,096 tokens</td>
+                            <td>~3,000 words</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-3.5-16k</strong></td>
+                            <td>16,384 tokens</td>
+                            <td>~12,000 words</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-4</strong></td>
+                            <td>8,192 tokens</td>
+                            <td>~6,000 words</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GPT-4-32k</strong></td>
+                            <td>32,768 tokens</td>
+                            <td>~24,000 words</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Claude 3</strong></td>
+                            <td>200,000 tokens</td>
+                            <td>~150,000 words</td>
+                        </tr>
+                    </table>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <h4>The RAG Problem</h4>
+                        <p style="margin-top: 10px;">Your company knowledge base = 10,000 documents = millions of tokens!</p>
+                        <p style="margin-top: 8px;"><strong>Solution:</strong> Retrieve only the MOST RELEVANT chunks, not everything</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: VECTOR EMBEDDINGS -->
+
+                <!-- Slide 7: Vector Embeddings Introduction -->
+                <div class="slide">
+                    <span class="section-badge">5.3 Vector Embeddings</span>
+                    <h2>🎯 What Are Vector Embeddings?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Embeddings</strong> = Numerical representations of text that capture semantic meaning
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">From Text to Numbers</h3>
+                    <div class="vector-visual">
+                        <p><strong>Text:</strong> "The cat sat on the mat"</p>
+                        <p style="margin-top: 10px;"><strong>Embedding (1536 dimensions):</strong></p>
+                        <p>[0.023, -0.145, 0.678, 0.234, ..., 0.892]</p>
+                        <p style="font-size: 0.9em; margin-top: 5px; font-style: italic;">A vector of 1536 numbers!</p>
+                    </div>
+                    <div class="vector-visual" style="margin-top: 15px;">
+                        <p><strong>Text:</strong> "A feline rested on the rug"</p>
+                        <p style="margin-top: 10px;"><strong>Embedding:</strong></p>
+                        <p>[0.028, -0.142, 0.681, 0.229, ..., 0.895]</p>
+                        <p style="font-size: 0.9em; margin-top: 5px; font-style: italic;">Similar meaning = similar vectors!</p>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Magic:</strong> Sentences with similar meanings have similar embeddings, even with different words!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 8: How Embeddings Work -->
+                <div class="slide">
+                    <span class="section-badge">5.3 Vector Embeddings</span>
+                    <h2>🧠 How Embeddings Capture Meaning</h2>
+                    
+                    <div class="diagram">
+                        <h4>Semantic Similarity in Vector Space</h4>
+                        <div style="margin-top: 20px; font-size: 0.95em;">
+                            <p><strong>"king"</strong> is close to <strong>"queen"</strong>, <strong>"monarch"</strong></p>
+                            <p style="margin-top: 10px;"><strong>"dog"</strong> is close to <strong>"cat"</strong>, <strong>"puppy"</strong></p>
+                            <p style="margin-top: 10px;"><strong>"king" - "man" + "woman" ≈ "queen"</strong></p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 25px;">Generating Embeddings</h3>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">        from</span> langchain.embeddings <span class="keyword">import</span> OpenAIEmbeddings
+
+                <span class="comment"># Initialize embeddings model</span>
+                embeddings = OpenAIEmbeddings()
+
+                <span class="comment"># Generate embedding for text</span>
+                text = <span class="string">"Machine learning is amazing"</span>
+                vector = embeddings.embed_query(text)
+
+                <span class="keyword">print</span>(<span class="function">len</span>(vector))  <span class="comment"># 1536 dimensions</span>
+                <span class="keyword">print</span>(vector[:5])   <span class="comment"># [0.023, -0.145, 0.678, 0.234, -0.012]</span>
+
+                <span class="comment"># Embed multiple documents at once</span>
+                docs = [<span class="string">"doc1"</span>, <span class="string">"doc2"</span>, <span class="string">"doc3"</span>]
+                doc_vectors = embeddings.embed_documents(docs)</code></pre>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Popular Embedding Models -->
+                <div class="slide">
+                    <span class="section-badge">5.3 Vector Embeddings</span>
+                    <h2>🤖 Popular Embedding Models</h2>
+                    <table>
+                        <tr>
+                            <th>Model</th>
+                            <th>Dimensions</th>
+                            <th>Provider</th>
+                            <th>Best For</th>
+                        </tr>
+                        <tr>
+                            <td><strong>text-embedding-ada-002</strong></td>
+                            <td>1536</td>
+                            <td>OpenAI</td>
+                            <td>General purpose, most popular</td>
+                        </tr>
+                        <tr>
+                            <td><strong>text-embedding-3-small</strong></td>
+                            <td>1536</td>
+                            <td>OpenAI</td>
+                            <td>Faster, cheaper</td>
+                        </tr>
+                        <tr>
+                            <td><strong>text-embedding-3-large</strong></td>
+                            <td>3072</td>
+                            <td>OpenAI</td>
+                            <td>Best quality</td>
+                        </tr>
+                        <tr>
+                            <td><strong>all-MiniLM-L6-v2</strong></td>
+                            <td>384</td>
+                            <td>Open source</td>
+                            <td>Fast, free, local</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BGE-large</strong></td>
+                            <td>1024</td>
+                            <td>Open source</td>
+                            <td>High quality, free</td>
+                        </tr>
+                    </table>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Cost Consideration:</strong> OpenAI embeddings cost ~$0.0001 per 1K tokens. For 1M documents, that's ~$100!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: VECTOR DATABASES -->
+
+                <!-- Slide 10: Vector Databases Introduction -->
+                <div class="slide">
+                    <span class="section-badge">5.4 Vector Databases</span>
+                    <h2>🗄️ What Are Vector Databases?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Specialized databases optimized for storing and <strong>searching high-dimensional vectors</strong>
+                        </p>
+                    </div>
+                    <div class="comparison-box" style="margin-top: 25px;">
+                        <div class="box">
+                            <h4>Traditional Database</h4>
+                            <p style="margin-top: 10px;">Search: "Find rows where name = 'John'"</p>
+                            <p style="margin-top: 8px;">→ Exact match</p>
+                        </div>
+                        <div class="vs-text">VS</div>
+                        <div class="box">
+                            <h4>Vector Database</h4>
+                            <p style="margin-top: 10px;">Search: "Find vectors similar to [0.23, 0.45, ...]"</p>
+                            <p style="margin-top: 8px;">→ Semantic similarity</p>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Why We Need Them</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>⚡ Speed</h4>
+                            <p>Find similar vectors among millions in milliseconds</p>
+                        </div>
+                        <div class="card">
+                            <h4>📏 Similarity</h4>
+                            <p>Built-in distance calculations (cosine, euclidean)</p>
+                        </div>
+                        <div class="card">
+                            <h4>🏗️ Scalability</h4>
+                            <p>Handle billions of vectors efficiently</p>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- Slide 11: Popular Vector Databases -->
+                <div class="slide">
+                    <span class="section-badge">5.4 Vector Databases</span>
+                    <h2>🗄️ Popular Vector Databases</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>Pinecone</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Type:</strong> Managed cloud</li>
+                                <li><strong>Pros:</strong> Easy setup, scalable, reliable</li>
+                                <li><strong>Cons:</strong> Costs money, vendor lock-in</li>
+                                <li><strong>Best for:</strong> Production apps</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Chroma</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Type:</strong> Open source, local</li>
+                                <li><strong>Pros:</strong> Free, easy, LangChain integration</li>
+                                <li><strong>Cons:</strong> Not for massive scale</li>
+                                <li><strong>Best for:</strong> Development, prototypes</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Weaviate</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Type:</strong> Open source + cloud</li>
+                                <li><strong>Pros:</strong> Feature-rich, GraphQL API</li>
+                                <li><strong>Cons:</strong> Complex setup</li>
+                                <li><strong>Best for:</strong> Enterprise apps</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>FAISS</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Type:</strong> Library (Meta)</li>
+                                <li><strong>Pros:</strong> Very fast, battle-tested</li>
+                                <li><strong>Cons:</strong> Just a library, not full DB</li>
+                                <li><strong>Best for:</strong> Custom solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Recommendation:</strong> Start with Chroma (free, easy). Scale to Pinecone for production.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 12: Using Chroma -->
+                <div class="slide">
+                    <span class="section-badge">5.4 Vector Databases</span>
+                    <h2>🔧 Using Chroma (Hands-on)</h2>
+                    <div class="code-block">
+        <pre><code><span class="comment"># Install: pip install chromadb</span>
+        <span class="keyword">from</span> langchain.vectorstores <span class="keyword">import</span> Chroma
+        <span class="keyword">from</span> langchain.embeddings <span class="keyword">import</span> OpenAIEmbeddings
+
+        <span class="comment"># 1. Create embeddings model</span>
+        embeddings = OpenAIEmbeddings()
+
+        <span class="comment"># 2. Sample documents</span>
+        docs = [
+            <span class="string">"Paris is the capital of France"</span>,
+            <span class="string">"Python is a programming language"</span>,
+            <span class="string">"The Eiffel Tower is in Paris"</span>,
+            <span class="string">"Machine learning uses Python"</span>
+        ]
+
+        <span class="comment"># 3. Create vector store from documents</span>
+        vectorstore = Chroma.from_texts(
+            texts=docs,
+            embedding=embeddings,
+            persist_directory=<span class="string">"./chroma_db"</span>  <span class="comment"># Save to disk</span>
+        )
+
+        <span class="comment"># 4. Search for similar documents</span>
+        query = <span class="string">"Tell me about France"</span>
+        results = vectorstore.similarity_search(query, k=2)
+
+        <span class="keyword">for</span> doc <span class="keyword">in</span> results:
+            <span class="keyword">print</span>(doc.page_content)</code></pre>
+        </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>Output:</strong></p>
+                        <p style="font-family: monospace; margin-top: 10px;">
+                            Paris is the capital of France<br>
+                            The Eiffel Tower is in Paris
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: CHUNKING STRATEGIES -->
+
+                <!-- Slide 13: Why Chunking Matters -->
+                <div class="slide">
+                    <span class="section-badge">5.5 Chunking Strategies</span>
+                    <h2>✂️ Why Chunking Matters</h2>
+                    <div class="highlight">
+                        <h3>The Chunking Problem</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Documents are too large to fit in context windows. We must split them into chunks!
+                        </p>
+                    </div>
+                    <div class="comparison-box" style="margin-top: 25px;">
+                        <div class="error-box">
+                            <h4 style="color: #c53030;">❌ Bad Chunking</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                Chunk 1: "The company was founded in"<br>
+                                Chunk 2: "1998 by two engineers who"
+                            </p>
+                            <p style="margin-top: 10px;">Sentence split! Context lost! 😱</p>
+                        </div>
+                        <div class="vs-text">VS</div>
+                        <div class="success-box">
+                            <h4 style="color: #22543d;">✅ Good Chunking</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                Chunk 1: "The company was founded in 1998 by two engineers who wanted to..."
+                            </p>
+                            <p style="margin-top: 10px;">Complete thought preserved! ✨</p>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <h4>Chunking Trade-offs</h4>
+                        <ul style="margin-top: 10px;">
+                            <li><strong>Too small:</strong> Not enough context, many API calls</li>
+                            <li><strong>Too large:</strong> Irrelevant info, expensive tokens</li>
+                            <li><strong>Just right:</strong> Goldilocks zone—meaningful context, efficient retrieval</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 14: Chunking Strategies -->
+                <div class="slide">
+                    <span class="section-badge">5.5 Chunking Strategies</span>
+                    <h2>🎯 Chunking Strategies</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>1. Fixed-Size Chunking</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> CharacterTextSplitter
+
+        splitter = CharacterTextSplitter(
+            chunk_size=500,
+            chunk_overlap=50
+        )
+        chunks = splitter.split_text(text)</code></pre>
+        </div>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Simple, predictable<br>❌ May split sentences</p>
+                        </div>
+                        <div class="box">
+                            <h4>2. Recursive Splitting</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> RecursiveCharacterTextSplitter
+
+        splitter = RecursiveCharacterTextSplitter(
+            chunk_size=500,
+            chunk_overlap=50,
+            separators=[<span class="string">"\n\n"</span>, <span class="string">"\n"</span>, <span class="string">" "</span>, <span class="string">""</span>]
+        )</code></pre>
+        </div>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Preserves structure<br>✅ Most recommended</p>
+                        </div>
+                        <div class="box">
+                            <h4>3. Semantic Chunking</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> SemanticChunker
+
+        splitter = SemanticChunker(
+            embeddings=OpenAIEmbeddings()
+        )
+        chunks = splitter.split_text(text)</code></pre> 
+        </div>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Topic-based splits<br>❌ Slower, more expensive</p>
+                        </div>
+                        <div class="box">
+                            <h4>4. Document-Specific</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Markdown:</strong> Split by headers</li>
+                                <li><strong>Code:</strong> Split by functions</li>
+                                <li><strong>HTML:</strong> Split by sections</li>
+                            </ul>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Respects structure<br>✅ Domain-specific</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 15: Metadata -->
+                <div class="slide">
+                    <span class="section-badge">5.5 Chunking & Metadata</span>
+                    <h2>🏷️ Adding Metadata to Chunks</h2>
+                    <div class="highlight">
+                        <h3>Why Metadata?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Attach additional information to chunks for better filtering and context
+                        </p>
+                    </div>
+                    <div class="code-block" style="margin-top: 20px;">
+        <pre><code></code><span class="keyword">from</span> langchain.schema <span class="keyword">import</span> Document
+
+        <span class="comment"># Create document with metadata</span>
+        doc = Document(
+            page_content=<span class="string">"Paris is the capital of France"</span>,
+            metadata={
+                <span class="string">"source"</span>: <span class="string">"geography.pdf"</span>,
+                <span class="string">"page"</span>: 42,
+                <span class="string">"author"</span>: <span class="string">"John Smith"</span>,
+                <span class="string">"date"</span>: <span class="string">"2024-01-15"</span>,
+                <span class="string">"category"</span>: <span class="string">"geography"</span>
+            }
+        )
+
+        <span class="comment"># Store in vector DB</span>
+        vectorstore = Chroma.from_documents([doc], embeddings)
+
+        <span class="comment"># Filter by metadata during search</span>
+        results = vectorstore.similarity_search(
+            query=<span class="string">"capitals"</span>,
+            filter={<span class="string">"category"</span>: <span class="string">"geography"</span>}
+        )</code></pre>
+        </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>✨ Use Cases:</strong> Filter by date, source, author, department, security level, etc.</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 6: SIMILARITY SEARCH -->
+
+                <!-- Slide 16: Similarity Search -->
+                <div class="slide">
+                    <span class="section-badge">5.6 Similarity Search</span>
+                    <h2>🔍 How Similarity Search Works</h2>
+                    <div class="highlight">
+                        <h3>The Core Concept</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Find vectors that are "closest" to the query vector in high-dimensional space
+                        </p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Distance Metrics</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>Cosine Similarity</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                similarity = cos(θ)<br>
+                                Range: [-1, 1]<br>
+                                1 = identical<br>
+                                0 = orthogonal<br>
+                                -1 = opposite
+                            </p>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Most common for text</p>
+                        </div>
+                        <div class="card">
+                            <h4>Euclidean Distance</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                d = √Σ(a_i - b_i)²<br>
+                                Range: [0, ∞]<br>
+                                0 = identical<br>
+                                larger = farther
+                            </p>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Intuitive "distance"</p>
+                        </div>
+                        <div class="card">
+                            <h4>Dot Product</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                dp = Σ(a_i × b_i)<br>
+                                Range: [-∞, ∞]<br>
+                                higher = more similar
+                            </p>
+                            <p style="margin-top: 10px; font-size: 0.95em;">✅ Fast to compute</p>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Default:</strong> Cosine similarity works best for most RAG applications!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 17: Retrieval Methods -->
+                <div class="slide">
+                    <span class="section-badge">5.6 Similarity Search</span>
+                    <h2>🎯 Retrieval Methods in LangChain</h2>
+                    <div class="code-block">
+        <pre><code><span class="keyword">from</span> langchain.vectorstores <span class="keyword">import</span> Chroma
+
+        <span class="comment"># Assume vectorstore is already created</span>
+
+        <span class="comment"># 1. Basic similarity search (top k)</span>
+        results = vectorstore.similarity_search(
+            query=<span class="string">"What is machine learning?"</span>,
+            k=3  <span class="comment"># Return top 3 most similar</span>
+        )
+
+        <span class="comment"># 2. Similarity search with scores</span>
+        results = vectorstore.similarity_search_with_score(
+            query=<span class="string">"What is machine learning?"</span>,
+            k=3
+        )
+        <span class="keyword">for</span> doc, score <span class="keyword">in</span> results:
+            <span class="keyword">print</span>(<span class="function">f</span><span class="string">"Score: {score:.3f} - {doc.page_content}"</span>)
+
+        <span class="comment"># 3. MMR (Maximum Marginal Relevance) - diverse results</span>
+        results = vectorstore.max_marginal_relevance_search(
+            query=<span class="string">"machine learning"</span>,
+            k=3,
+            fetch_k=10,  <span class="comment"># Fetch 10, return 3 diverse ones</span>
+            lambda_mult=0.5  <span class="comment"># Balance relevance vs diversity</span>
+        )
+
+        <span class="comment"># 4. With metadata filtering</span>
+        results = vectorstore.similarity_search(
+            query=<span class="string">"policy updates"</span>,
+            k=3,
+            filter={<span class="string">"year"</span>: 2024}</code></pre>                                                         
+        )
+        </div>
+                </div>
+
+                <!-- SECTION 7: HYBRID SEARCH -->
+
+                <!-- Slide 18: Hybrid Search -->
+                <div class="slide">
+                    <span class="section-badge">5.7 Hybrid Search Methods</span>
+                    <h2>🔀 Hybrid Search: Best of Both Worlds</h2>
+                    <div class="highlight">
+                        <h3>What is Hybrid Search?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Combine <strong>semantic search</strong> (embeddings) + <strong>keyword search</strong> (BM25) for better results
+                        </p>
+                    </div>
+                    <div class="comparison-box" style="margin-top: 25px;">
+                        <div class="box">
+                            <h4>Semantic Search Only</h4>
+                            <p style="margin-top: 10px;"><strong>Query:</strong> "Python programming"</p>
+                            <p style="margin-top: 8px;"><strong>Finds:</strong> "Coding in Python", "Programming languages"</p>
+                            <p style="margin-top: 8px;">✅ Understands meaning<br>❌ Might miss exact term matches</p>
+                        </div>
+                        <div class="vs-text">+</div>
+                        <div class="box">
+                            <h4>Keyword Search (BM25)</h4>
+                            <p style="margin-top: 10px;"><strong>Query:</strong> "Python programming"</p>
+                            <p style="margin-top: 8px;"><strong>Finds:</strong> Exact word matches of "Python" and "programming"</p>
+                            <p style="margin-top: 8px;">✅ Precise term matching<br>❌ Misses synonyms</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Hybrid =</strong> Semantic understanding + exact keyword matching = best results!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 19: Implementing Hybrid Search -->
+                <div class="slide">
+                    <span class="section-badge">5.7 Hybrid Search Methods</span>
+                    <h2>🔧 Implementing Hybrid Search</h2>
+                    <div class="code-block">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> BM25Retriever, EnsembleRetriever
+        <span class="keyword">from</span> langchain.vectorstores <span class="keyword">import</span> Chroma
+
+        <span class="comment"># 1. Semantic retriever (vector search)</span>
+        vectorstore = Chroma.from_documents(docs, embeddings)
+        semantic_retriever = vectorstore.as_retriever(search_kwargs={<span class="string">"k"</span>: 3})
+
+        <span class="comment"># 2. Keyword retriever (BM25)</span>
+        bm25_retriever = BM25Retriever.from_documents(docs)
+        bm25_retriever.k = 3
+
+        <span class="comment"># 3. Combine them with weights</span>
+        ensemble_retriever = EnsembleRetriever(
+            retrievers=[semantic_retriever, bm25_retriever],
+            weights=[0.5, 0.5]  <span class="comment"># 50% semantic, 50% keyword</span>
+        )
+
+        <span class="comment"># 4. Use hybrid retriever</span>
+        results = ensemble_retriever.get_relevant_documents(
+            <span class="string">"What is the company vacation policy?"</span>
+        )
+
+        <span class="keyword">for</span> doc <span class="keyword">in</span> results:
+            <span class="keyword">print</span>(doc.page_content)</code></pre>
+        </div>
+                    <div class="tip-box" style="margin-top: 15px;">
+                        <p><strong>💡 Tuning Weights:</strong> Try 0.7/0.3 or 0.6/0.4. Test what works best for your data!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: RE-RANKING -->
+
+                <!-- Slide 20: Re-ranking Techniques -->
+                <div class="slide">
+                    <span class="section-badge">5.8 Re-ranking Techniques</span>
+                    <h2>🎯 Re-ranking: The Secret Weapon</h2>
+                    <div class="highlight">
+                        <h3>The Problem</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Initial retrieval might return 100 documents, but only top 3-5 go to LLM. Order matters!
+                        </p>
+                    </div>
+                    <div class="diagram" style="margin-top: 25px;">
+                        <h4>Re-ranking Flow</h4>
+                        <div class="pipeline-step">
+                            <h4>Step 1: Initial Retrieval</h4>
+                            <p>Fetch 100 potentially relevant documents (fast, rough)</p>
+                        </div>
+                        <div class="pipeline-step" style="border-color: #f6ad55;">
+                            <h4>Step 2: Re-rank</h4>
+                            <p>Score and re-order the 100 documents (slower, precise)</p>
+                        </div>
+                        <div class="pipeline-step" style="border-color: #48bb78;">
+                            <h4>Step 3: Return Top K</h4>
+                            <p>Send top 3-5 best documents to LLM</p>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 20px;">
+                        <p><strong>🎯 Result:</strong> Better accuracy without sending 100 documents to expensive LLM!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 21: Re-ranking Methods -->
+                <div class="slide">
+                    <span class="section-badge">5.8 Re-ranking Techniques</span>
+                    <h2>🔧 Re-ranking Methods</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>1. Cross-Encoder Models</h4>
+                            <p style="margin-top: 10px;">Models specifically trained to score query-document pairs</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> ContextualCompressionRetriever
+        <span class="keyword">from</span> langchain.retrievers.document_compressors <span class="keyword">import</span> CohereRerank
+
+        <span class="comment"># Using Cohere's reranker</span>
+        compressor = CohereRerank()
+        retriever = ContextualCompressionRetriever(
+            base_compressor=compressor,
+            base_retriever=vectorstore.as_retriever()
+        )</code></pre>
+        </div>
+                        </div>
+                        <div class="box">
+                            <h4>2. LLM-based Re-ranking</h4>
+                            <p style="margin-top: 10px;">Use LLM to score relevance</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers.document_compressors <span class="keyword">import</span> LLMChainFilter
+
+        <span class="comment"># LLM judges relevance</span>
+        compressor = LLMChainFilter.from_llm(llm)
+        retriever = ContextualCompressionRetriever(
+            base_compressor=compressor,
+            base_retriever=vectorstore.as_retriever()
+        )</code></pre>
+        </div>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <h4>⚠️ Trade-offs</h4>
+                        <ul style="margin-top: 10px;">
+                            <li><strong>Cross-Encoder:</strong> Faster, cheaper, but needs separate API</li>
+                            <li><strong>LLM Re-ranker:</strong> No extra API, but slower and more expensive</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SECTION 9: EVALUATION METRICS -->
+
+                <!-- Slide 22: Why Evaluate RAG -->
+                <div class="slide">
+                    <span class="section-badge">5.9 Evaluation Metrics</span>
+                    <h2>📊 Why Evaluate RAG Systems?</h2>
+                    <div class="highlight">
+                        <h3>The Challenge</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            How do you know if your RAG system is actually working well?
+                        </p>
+                    </div>
+                    <div class="grid-2" style="margin-top: 25px;">
+                        <div class="box">
+                            <h4>❌ Without Evaluation</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Guessing if it works</li>
+                                <li>Can't compare approaches</li>
+                                <li>No way to improve systematically</li>
+                                <li>Production surprises</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>✅ With Evaluation</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Quantify performance</li>
+                                <li>A/B test changes</li>
+                                <li>Track improvements</li>
+                                <li>Confidence in production</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Two Types of Metrics</h3>
+                    <div class="two-column" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>Retrieval Metrics</h4>
+                            <p style="margin-top: 10px;">Did we retrieve the RIGHT documents?</p>
+                        </div>
+                        <div class="card">
+                            <h4>Generation Metrics</h4>
+                            <p style="margin-top: 10px;">Did the LLM generate a GOOD answer?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 23: Retrieval Metrics -->
+                <div class="slide">
+                    <span class="section-badge">5.9 Evaluation Metrics</span>
+                    <h2>🎯 Retrieval Metrics</h2>
+                    <h3>Context Precision & Recall</h3>
+                    <div class="vector-visual">
+                        <p><strong>Context Precision:</strong> Of retrieved docs, how many are relevant?</p>
+                        <p style="margin-top: 5px; font-family: monospace;">Precision = (Relevant Retrieved) / (Total Retrieved)</p>
+                        <p style="margin-top: 15px;"><strong>Context Recall:</strong> Of all relevant docs, how many did we retrieve?</p>
+                        <p style="margin-top: 5px; font-family: monospace;">Recall = (Relevant Retrieved) / (Total Relevant)</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Example</h3>
+                    <div class="box">
+                        <p><strong>Query:</strong> "What's the vacation policy?"</p>
+                        <p style="margin-top: 10px;"><strong>Total relevant documents in DB:</strong> 5</p>
+                        <p><strong>Retrieved:</strong> 3 documents</p>
+                        <p><strong>Relevant among retrieved:</strong> 2 documents</p>
+                        <div style="margin-top: 15px; padding: 15px; background: #f7fafc; border-radius: 5px;">
+                            <p><strong>Precision</strong> = 2/3 = 0.67 (67% of retrieved were relevant)</p>
+                            <p style="margin-top: 5px;"><strong>Recall</strong> = 2/5 = 0.40 (40% of relevant docs were found)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 24: Generation Metrics -->
+                <div class="slide">
+                    <span class="section-badge">5.9 Evaluation Metrics</span>
+                    <h2>📝 Generation Metrics</h2>
+                    <table>
+                        <tr>
+                            <th>Metric</th>
+                            <th>What It Measures</th>
+                            <th>Range</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Faithfulness</strong></td>
+                            <td>Is the answer grounded in retrieved context?</td>
+                            <td>0-1 (1 = fully grounded)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Answer Relevance</strong></td>
+                            <td>Does the answer address the question?</td>
+                            <td>0-1 (1 = completely relevant)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Context Relevance</strong></td>
+                            <td>Is the retrieved context relevant to query?</td>
+                            <td>0-1 (1 = highly relevant)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BLEU Score</strong></td>
+                            <td>N-gram overlap with reference answer</td>
+                            <td>0-1 (1 = perfect match)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROUGE Score</strong></td>
+                            <td>Recall-oriented overlap with reference</td>
+                            <td>0-1 (1 = perfect match)</td>
+                        </tr>
+                    </table>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <p><strong>⚠️ Important:</strong> BLEU/ROUGE need reference answers. Faithfulness/Relevance can be computed automatically using LLMs!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 25: Evaluating with RAGAS -->
+                <div class="slide">
+                    <span class="section-badge">5.9 Evaluation Metrics</span>
+                    <h2>🔧 Evaluating RAG with RAGAS</h2>
+                    <h3>RAGAS: RAG Assessment Framework</h3>
+                    <div class="code-block">
+        <pre><code><span class="comment"># Install: pip install ragas</span>
+        <span class="keyword">from</span> ragas <span class="keyword">import</span> evaluate
+        <span class="keyword">from</span> ragas.metrics <span class="keyword">import</span> (
+            faithfulness,
+            answer_relevancy,
+            context_precision,
+            context_recall
+        )
+
+        <span class="comment"># Your RAG pipeline results</span>
+        data = {
+            <span class="string">"question"</span>: [<span class="string">"What is the vacation policy?"</span>],
+            <span class="string">"answer"</span>: [<span class="string">"Employees get 15 days PTO annually"</span>],
+            <span class="string">"contexts"</span>: [[<span class="string">"Vacation policy: 15 days..."</span>, <span class="string">"PTO accrues..."</span>]],
+            <span class="string">"ground_truth"</span>: [<span class="string">"The company offers 15 days paid time off"</span>]
+        }
+
+        <span class="comment"># Evaluate</span>
+        result = evaluate(
+            data,
+            metrics=[faithfulness, answer_relevancy, context_precision, context_recall]
+        )
+
+        <span class="keyword">print</span>(result)</code></pre>
+        </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>Output:</strong></p>
+                        <p style="font-family: monospace; margin-top: 10px;">
+                            faithfulness: 0.95<br>
+                            answer_relevancy: 0.92<br>
+                            context_precision: 0.88<br>
+                            context_recall: 0.85
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 26: Complete RAG Pipeline -->
+                <div class="slide">
+                    <h2>🏗️ Building a Complete RAG System</h2>
+                    <div class="code-block" style="font-size: 0.9em;">
+        <pre><code><span class="keyword">from</span> langchain.document_loaders <span class="keyword">import</span> PyPDFLoader
+        <span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> RecursiveCharacterTextSplitter
+        <span class="keyword">from</span> langchain.embeddings <span class="keyword">import</span> OpenAIEmbeddings
+        <span class="keyword">from</span> langchain.vectorstores <span class="keyword">import</span> Chroma
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> RetrievalQA
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># 1. Load documents</span>
+        loader = PyPDFLoader(<span class="string">"company_docs.pdf"</span>)
+        documents = loader.load()
+
+        <span class="comment"># 2. Split into chunks</span>
+        text_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1000,
+            chunk_overlap=200
+        )
+        chunks = text_splitter.split_documents(documents)
+
+        <span class="comment"># 3. Create embeddings and store</span>
+        embeddings = OpenAIEmbeddings()
+        vectorstore = Chroma.from_documents(chunks, embeddings)
+
+        <span class="comment"># 4. Create retrieval chain</span>
+        qa_chain = RetrievalQA.from_chain_type(
+            llm=ChatOpenAI(temperature=0),
+            chain_type=<span class="string">"stuff"</span>,
+            retriever=vectorstore.as_retriever(search_kwargs={<span class="string">"k"</span>: 3})
+        )
+
+        <span class="comment"># 5. Ask questions!</span>
+        answer = qa_chain.run(<span class="string">"What is the vacation policy?"</span>)
+        <span class="keyword">print</span>(answer)</code></pre>
+        </div>
+                </div>
+
+                <!-- Slide 27: Advanced RAG Patterns -->
+                <div class="slide">
+                    <h2>🚀 Advanced RAG Patterns</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>1. Multi-Query RAG</h4>
+                            <p style="margin-top: 10px;">Generate multiple versions of the query for better retrieval</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> MultiQueryRetriever
+
+        retriever = MultiQueryRetriever.from_llm(
+            retriever=vectorstore.as_retriever(),
+            llm=ChatOpenAI()
+        )
+        <span class="comment"># Generates 3-5 variations of query</span></code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>2. Parent Document Retriever</h4>
+                            <p style="margin-top: 10px;">Retrieve small chunks, but return larger parent documents</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> ParentDocumentRetriever
+
+        retriever = ParentDocumentRetriever(
+            vectorstore=vectorstore,
+            docstore=docstore,
+            child_splitter=small_splitter,
+            parent_splitter=large_splitter
+        )</code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>3. Self-Query Retriever</h4>
+                            <p style="margin-top: 10px;">Extract metadata filters from natural language</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> SelfQueryRetriever
+
+        retriever = SelfQueryRetriever.from_llm(
+            llm=ChatOpenAI(),
+            vectorstore=vectorstore,
+            document_content_description=<span class="string">"docs"</span>,
+            metadata_field_info=metadata_info
+        )</code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>4. Contextual Compression</h4>
+                            <p style="margin-top: 10px;">Compress retrieved docs to only relevant parts</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.retrievers <span class="keyword">import</span> ContextualCompressionRetriever
+
+        retriever = ContextualCompressionRetriever(
+            base_compressor=compressor,
+            base_retriever=base_retriever
+        )</code></pre>
+        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 28: RAG Best Practices -->
+                <div class="slide">
+                    <h2>✨ RAG Best Practices</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>📝 Document Preparation</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Clean your data:</strong> Remove noise, formatting issues</li>
+                                <li><strong>Add metadata:</strong> Source, date, category, author</li>
+                                <li><strong>Test chunking:</strong> Experiment with sizes (500-1500 tokens)</li>
+                                <li><strong>Maintain structure:</strong> Don't break paragraphs/sections</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🔍 Retrieval Optimization</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Start with k=3-5:</strong> Don't retrieve too many</li>
+                                <li><strong>Use hybrid search:</strong> Semantic + keyword</li>
+                                <li><strong>Add re-ranking:</strong> Improves top results</li>
+                                <li><strong>Filter by metadata:</strong> When possible</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🤖 Generation Quality</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>System prompts:</strong> "Answer based only on context"</li>
+                                <li><strong>Cite sources:</strong> Include document references</li>
+                                <li><strong>Handle no-answer:</strong> "I don't have information about..."</li>
+                                <li><strong>Temperature=0:</strong> For factual accuracy</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>📊 Evaluation & Monitoring</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Create test set:</strong> 50-100 Q&A pairs</li>
+                                <li><strong>Track metrics:</strong> Faithfulness, relevance, precision</li>
+                                <li><strong>A/B test changes:</strong> Before deploying</li>
+                                <li><strong>User feedback:</strong> Thumbs up/down</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 29: Common RAG Challenges -->
+                <div class="slide">
+                    <h2>⚠️ Common RAG Challenges & Solutions</h2>
+                    <table>
+                        <tr>
+                            <th>Challenge</th>
+                            <th>Symptom</th>
+                            <th>Solution</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Hallucination</strong></td>
+                            <td>LLM makes up information</td>
+                            <td>Lower temperature, stronger system prompt, check faithfulness</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Irrelevant Retrieval</strong></td>
+                            <td>Wrong documents retrieved</td>
+                            <td>Better chunking, hybrid search, re-ranking, metadata filters</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Context Overflow</strong></td>
+                            <td>Too many tokens in context</td>
+                            <td>Reduce k, use compression, summarize chunks</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Poor Answers</strong></td>
+                            <td>Answers lack detail/accuracy</td>
+                            <td>Improve prompts, increase k, check chunk quality</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Slow Performance</strong></td>
+                            <td>High latency</td>
+                            <td>Cache embeddings, use faster models, optimize DB</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High Costs</strong></td>
+                            <td>Expensive API bills</td>
+                            <td>Cache results, use smaller embeddings, optimize k</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Slide 30: Real-World RAG Applications -->
+                <div class="slide">
+                    <h2>🌍 Real-World RAG Applications</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>📚 Enterprise Knowledge Base</h4>
+                            <p style="margin-top: 10px;"><strong>Use Case:</strong> Internal documentation Q&A</p>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Confluence, SharePoint, Google Drive docs</li>
+                                <li>IT policies, HR handbooks, procedures</li>
+                                <li>Reduces support tickets by 40%</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>🎧 Customer Support</h4>
+                            <p style="margin-top: 10px;"><strong>Use Case:</strong> Product documentation assistant</p>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Answer product questions instantly</li>
+                                <li>Cite sources from manuals</li>
+                                <li>24/7 availability</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>⚖️ Legal Research</h4>
+                            <p style="margin-top: 10px;"><strong>Use Case:</strong> Case law search</p>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Search through thousands of cases</li>
+                                <li>Find relevant precedents</li>
+                                <li>Saves hours of manual research</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>🏥 Medical Information</h4>
+                            <p style="margin-top: 10px;"><strong>Use Case:</strong> Clinical guidelines</p>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Query medical literature</li>
+                                <li>Evidence-based recommendations</li>
+                                <li>Always cite research sources</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 31: Key Takeaways -->
+                <div class="slide">
+                    <h2>🎯 Key Takeaways</h2>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>🔍 Core Concepts</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>RAG = Retrieve + Augment + Generate</li>
+                                <li>Embeddings capture semantic meaning</li>
+                                <li>Vector DBs enable similarity search</li>
+                                <li>Chunking strategy matters!</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🛠️ Technical Skills</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Build RAG pipelines with LangChain</li>
+                                <li>Use Chroma/Pinecone for storage</li>
+                                <li>Implement hybrid search</li>
+                                <li>Apply re-ranking techniques</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>📊 Quality & Evaluation</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Measure precision, recall, faithfulness</li>
+                                <li>Use RAGAS for evaluation</li>
+                                <li>A/B test improvements</li>
+                                <li>Monitor in production</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>🔥 The RAG Revolution</h3>
+                        <p style="font-size: 1.4em; margin-top: 15px; text-align: center;">
+                            <strong>RAG lets LLMs access ANY knowledge without retraining</strong>
+                        </p>
+                        <p style="text-align: center; margin-top: 10px; font-size: 1.1em;">
+                            This is why ChatGPT plugins, Claude Projects, and most AI products use RAG under the hood!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 32: Assignment -->
+                <div class="slide">
+                    <h2>📝 Homework Assignment</h2>
+                    <div class="warning-box">
+                        <h3>Assignment: Build a Production RAG System</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;"><strong>Due:</strong> Next class</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Project: Domain-Specific Q&A System</h3>
+                    <div class="box" style="margin-top: 15px;">
+                        <h4>Requirements (100 points):</h4>
+                        <ol style="margin-top: 10px; font-size: 1.1em;">
+                            <li style="margin-bottom: 15px;">
+                                <strong>Data Collection (15 pts):</strong>
+                                <p style="margin-top: 5px;">Gather 10+ documents in your chosen domain (PDFs, websites, etc.)</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>RAG Pipeline (40 pts):</strong>
+                                <ul style="margin-top: 5px;">
+                                    <li>Document loading and preprocessing</li>
+                                    <li>Smart chunking with overlap</li>
+                                    <li>Vector store implementation (Chroma or Pinecone)</li>
+                                    <li>Retrieval with k=3-5</li>
+                                    <li>QA chain with citations</li>
+                                </ul>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Advanced Features (25 pts):</strong>
+                                <p style="margin-top: 5px;">Implement at least 2 of: Hybrid search, Re-ranking, Metadata filtering, Multi-query, Compression</p>
+                            </li>
+                            <li style="margin-bottom: 15px;">
+                                <strong>Evaluation (20 pts):</strong>
+                                <p style="margin-top: 5px;">Create 10 test Q&A pairs, compute RAGAS metrics, analyze results</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Slide 33: Assignment Deliverables -->
+                <div class="slide">
+                    <h2>📦 Assignment Deliverables</h2>
+                    <div class="grid-2">
+                        <div class="box">
+                            <h4>1. Code (GitHub)</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Complete RAG implementation</li>
+                                <li>Clean, commented code</li>
+                                <li>Requirements.txt</li>
+                                <li>README with setup instructions</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>2. Documentation</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Domain and data sources</li>
+                                <li>Architecture decisions</li>
+                                <li>Chunking strategy rationale</li>
+                                <li>Advanced features explanation</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>3. Demo Video (5 min)</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Show system in action</li>
+                                <li>Ask 5+ questions</li>
+                                <li>Demonstrate advanced features</li>
+                                <li>Show source citations</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>4. Evaluation Report</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Test questions and answers</li>
+                                <li>RAGAS metric scores</li>
+                                <li>Analysis of results</li>
+                                <li>Improvement suggestions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Domain Suggestions:</strong> Tech documentation, legal documents, medical info, academic papers, company policies, product manuals, news articles, research papers</p>
+                    </div>
+                </div>
+
+                <!-- Slide 34: Resources -->
+                <div class="slide">
+                    <h2>📚 Resources & Next Steps</h2>
+                    <div class="two-column">
+                        <div class="box">
+                            <h4>📖 Essential Reading</h4>
+                            <ul>
+                                <li><strong>Lewis et al. (2020):</strong> Original RAG paper</li>
+                                <li><strong>LangChain RAG Docs:</strong> Comprehensive guide</li>
+                                <li><strong>Pinecone Learning Center:</strong> RAG tutorials</li>
+                                <li><strong>RAGAS Documentation:</strong> Evaluation framework</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🛠️ Tools & Libraries</h4>
+                            <ul>
+                                <li><strong>LangChain:</strong> RAG framework</li>
+                                <li><strong>LlamaIndex:</strong> Alternative framework</li>
+                                <li><strong>Chroma:</strong> Vector database</li>
+                                <li><strong>RAGAS:</strong> Evaluation metrics</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>📅 Coming Next</h3>
+                        <p style="font-size: 1.3em; margin: 15px 0;">
+                            ⚖️ <strong>Unit 6: Ethical and Responsible AI</strong>
+                        </p>
+                        <ul style="font-size: 1.2em;">
+                            <li>Bias and fairness in AI systems</li>
+                            <li>Privacy and data protection</li>
+                            <li>Model misuse and safeguards</li>
+                            <li>Responsible AI practices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 35: Q&A -->
+                <div class="slide">
+                    <h2>❓ Questions?</h2>
+                    <div class="highlight" style="margin-top: 80px; text-align: center; padding: 60px;">
+                        <h3 style="font-size: 3em; margin-bottom: 40px;">Let's Discuss!</h3>
+                        <p style="font-size: 1.5em;">
+                            Any questions about:
+                        </p>
+                        <ul style="font-size: 1.3em; text-align: left; max-width: 700px; margin: 30px auto;">
+                            <li>RAG architecture and workflow?</li>
+                            <li>Vector embeddings and databases?</li>
+                            <li>Chunking strategies?</li>
+                            <li>Hybrid search and re-ranking?</li>
+                            <li>Evaluation metrics?</li>
+                            <li>Your project ideas?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 36: Thank You -->
+                <div class="slide title-slide">
+                    <h1>Thank You! 🎉</h1>
+                    <p style="font-size: 1.4em; margin-top: 30px;">You now understand RAG systems!</p>
+                    <p style="font-size: 1.4em;">The foundation of modern AI applications</p>
+                    <div style="margin-top: 80px; font-size: 1.2em; opacity: 0.9;">
+                        <p>📧 Questions? Reach out anytime!</p>
+                        <p style="margin-top: 15px;">💻 Start building your RAG system!</p>
+                        <p style="margin-top: 15px;">🔍 Experiment with different techniques!</p>
+                        <p style="margin-top: 15px;">⚖️ Next: Ethics in AI - crucial for responsible development!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">36</span>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+                <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+            </div>
+        </main>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+
+</body>
+</html><!DOCTYPE html>

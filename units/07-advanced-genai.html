@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 7: Advanced Topics in Generative AI</title>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body>
+<div class="course-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>GenAI Mastery</h2>
+            <ul class="unit-list">
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="01-python-fundamentals.html">1. Python Fundamentals</a></li>
+                <li><a href="02-llm-foundations.html">2. Foundations of LLMs</a></li>
+                <li><a href="03-prompt-engineering.html" >3. Prompt Engineering</a></li>
+                <li><a href="04-langchain.html">4. LangChain</a></li>
+                <li><a href="05-rag.html">5. Retrieval Augmented Generation</a></li>
+                <li><a href="06-ethical-ai.html">6. Ethical & Responsible AI</a></li>
+                <li><a href="07-advanced-genai.html"class="active">7. Advanced Topics</a></li>
+            </ul>
+        </aside>
+    <!-- Main presentation area -->
+    <main class="main-content">      
+        <div class="presentation-container">
+            <!-- Slide 1: Title -->
+            <div class="slide active title-slide">
+                <h1>Unit 7: Advanced Topics in Generative AI</h1>
+                <p>Exploring the Frontiers of AI Innovation</p>
+                <p style="margin-top: 30px; font-size: 1.2em;">4 Hours • 5 Topics</p>
+            </div>
+
+            <!-- Slide 2: Unit Overview -->
+            <div class="slide">
+                <h1>Unit Overview</h1>
+                <div class="highlight">
+                    <h3>What We'll Explore</h3>
+                    <p>This unit covers cutting-edge developments in Generative AI, from multimodal systems to autonomous agents and practical implementation strategies.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>🎯 Learning Objectives</h4>
+                        <ul>
+                            <li>Understand multimodal AI architectures</li>
+                            <li>Design agentic AI systems</li>
+                            <li>Explore emerging research frontiers</li>
+                            <li>Implement self-hosted LLMs</li>
+                            <li>Fine-tune models for specific tasks</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>📚 Topics Covered</h4>
+                        <ul>
+                            <li>Multimodal AI Fundamentals</li>
+                            <li>Agentic AI Systems</li>
+                            <li>Emerging Research Directions</li>
+                            <li>Self-hosting LLMs</li>
+                            <li>Finetuning LLMs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Section 7.1 Title -->
+            <div class="slide">
+                <h1>7.1 Fundamentals of Multimodal AI</h1>
+                <div class="section-badge">Section 7.1</div>
+                <div class="highlight">
+                    <h3>Beyond Text: AI That Sees, Hears, and Understands</h3>
+                    <p>Multimodal AI systems process and integrate multiple types of data including text, images, audio, and video to create richer, more contextual understanding.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Key Concept:</strong> Multimodal AI combines different sensory modalities to achieve more human-like perception and reasoning capabilities.</p>
+                </div>
+            </div>
+
+            <!-- Slide 4: What is Multimodal AI? -->
+            <div class="slide">
+                <h2>What is Multimodal AI?</h2>
+                <div class="grid-3">
+                    <div class="box">
+                        <h4>Traditional AI</h4>
+                        <p>Single modality input (text OR image OR audio)</p>
+                        <p style="margin-top: 10px;">Limited context understanding</p>
+                    </div>
+                    <div class="box">
+                        <h4>Multimodal AI</h4>
+                        <p>Multiple modality inputs (text AND image AND audio)</p>
+                        <p style="margin-top: 10px;">Rich contextual understanding</p>
+                    </div>
+                    <div class="box">
+                        <h4>Any-to-Any</h4>
+                        <p>Any input to any output modality</p>
+                        <p style="margin-top: 10px;">Maximum flexibility</p>
+                    </div>
+                </div>
+                <div class="highlight">
+                    <h3>Common Modality Combinations</h3>
+                    <ul>
+                        <li><strong>Vision-Language:</strong> GPT-4V, Claude 3, Gemini (image + text understanding)</li>
+                        <li><strong>Audio-Language:</strong> Whisper, Speech synthesis models</li>
+                        <li><strong>Video Understanding:</strong> Combining temporal visual + audio + language</li>
+                        <li><strong>Multimodal Generation:</strong> DALL-E 3, Stable Diffusion, Sora (text to image/video)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 5: Multimodal Architectures -->
+            <div class="slide">
+                <h2>Multimodal AI Architectures</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>Early Fusion</h4>
+                        <p>Combine modalities at input level before processing</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Concatenate features early</li>
+                            <li>Joint embedding space</li>
+                            <li>Example: CLIP embeddings</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Late Fusion</h4>
+                        <p>Process modalities separately, combine at output</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Independent encoders</li>
+                            <li>Merge predictions/features</li>
+                            <li>More modular approach</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="principle-box">
+                    <h4>Cross-Attention Mechanisms</h4>
+                    <p>Modern approach: Use cross-attention layers to allow modalities to attend to each other, enabling deep interaction between vision and language tokens.</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Vision tokens attend to language tokens and vice versa</li>
+                        <li>Flexible integration at multiple layers</li>
+                        <li>Used in GPT-4V, Flamingo, and other state-of-the-art models</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 6: Key Multimodal Models -->
+            <div class="slide">
+                <h2>Key Multimodal Models & Applications</h2>
+                <table>
+                    <tr>
+                        <th>Model</th>
+                        <th>Modalities</th>
+                        <th>Key Capabilities</th>
+                    </tr>
+                    <tr>
+                        <td><strong>GPT-4V</strong></td>
+                        <td>Text, Images</td>
+                        <td>Visual understanding, OCR, diagram analysis, image description</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CLIP</strong></td>
+                        <td>Text, Images</td>
+                        <td>Zero-shot image classification, image-text matching</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Whisper</strong></td>
+                        <td>Audio, Text</td>
+                        <td>Speech recognition, translation, multilingual transcription</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ImageBind</strong></td>
+                        <td>6+ modalities</td>
+                        <td>Audio, depth, thermal, IMU data alignment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gemini</strong></td>
+                        <td>Text, Image, Audio, Video</td>
+                        <td>Native multimodal reasoning, video understanding</td>
+                    </tr>
+                </table>
+                <div class="success-box">
+                    <p><strong>Industry Impact:</strong> Multimodal AI enables applications like medical image diagnosis with contextual patient data, autonomous vehicles combining camera and LIDAR, and accessibility tools for vision-impaired users.</p>
+                </div>
+            </div>
+
+            <!-- Slide 7: Challenges in Multimodal AI -->
+            <div class="slide">
+                <h2>Challenges & Future Directions</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Current Challenges</h4>
+                        <ul>
+                            <li><strong>Alignment:</strong> Ensuring modalities are properly synchronized and aligned</li>
+                            <li><strong>Data Requirements:</strong> Need paired multimodal datasets</li>
+                            <li><strong>Computational Cost:</strong> Processing multiple modalities is expensive</li>
+                            <li><strong>Evaluation:</strong> Difficult to benchmark multimodal understanding</li>
+                            <li><strong>Hallucination:</strong> Models may generate incorrect cross-modal associations</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Emerging Solutions</h4>
+                        <ul>
+                            <li><strong>Contrastive Learning:</strong> Better alignment through contrastive objectives</li>
+                            <li><strong>Efficient Architectures:</strong> Adapter layers, parameter-efficient methods</li>
+                            <li><strong>Synthetic Data:</strong> Generating paired multimodal data</li>
+                            <li><strong>Unified Tokenization:</strong> Treating all modalities as token sequences</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Section 7.2 Title -->
+            <div class="slide">
+                <h1>7.2 Agentic AI Systems</h1>
+                <div class="section-badge">Section 7.2</div>
+                <div class="highlight">
+                    <h3>From Chatbots to Autonomous Agents</h3>
+                    <p>Agentic AI systems can plan, use tools, interact with environments, and autonomously pursue complex goals over extended periods.</p>
+                </div>
+                <div class="quote-box">
+                    "The shift from passive language models to active agents represents one of the most significant transitions in AI development."
+                </div>
+            </div>
+
+            <!-- Slide 9: What are AI Agents? -->
+            <div class="slide">
+                <h2>What are AI Agents?</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>Traditional LLMs</h4>
+                        <ul>
+                            <li>Respond to single prompts</li>
+                            <li>No persistent state or memory</li>
+                            <li>Cannot take external actions</li>
+                            <li>Passive information providers</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Agentic Systems</h4>
+                        <ul>
+                            <li>Plan multi-step workflows</li>
+                            <li>Maintain context and memory</li>
+                            <li>Use tools and APIs</li>
+                            <li>Active goal pursuers</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="framework-section">
+                    <h3>Key Components of AI Agents</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="box">
+                            <h4>Perception</h4>
+                            <p>Observe environment and user inputs</p>
+                        </div>
+                        <div class="box">
+                            <h4>Reasoning</h4>
+                            <p>Plan actions and make decisions</p>
+                        </div>
+                        <div class="box">
+                            <h4>Action</h4>
+                            <p>Execute tools and interact with world</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Agent Architectures -->
+            <div class="slide">
+                <h2>Agent Architecture Patterns</h2>
+                <div class="principle-box">
+                    <h4>ReAct (Reasoning + Acting)</h4>
+                    <p>Interleaves reasoning traces with action execution. Agent thinks aloud about what to do, then acts.</p>
+                    <p style="margin-top: 10px;"><strong>Pattern:</strong> Thought → Action → Observation → Thought → Action...</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>ReWOO (Reasoning Without Observation)</h4>
+                        <p>Plans all actions upfront before execution</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Create complete plan first</li>
+                            <li>Execute all actions</li>
+                            <li>More efficient, less flexible</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Reflexion</h4>
+                        <p>Learns from mistakes through self-reflection</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Execute action</li>
+                            <li>Evaluate outcome</li>
+                            <li>Reflect and improve</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Tool Use & Function Calling -->
+            <div class="slide">
+                <h2>Tool Use & Function Calling</h2>
+                <div class="highlight">
+                    <h3>Extending Agent Capabilities</h3>
+                    <p>Agents become powerful when they can use external tools: APIs, calculators, search engines, databases, code interpreters, and more.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Common Tool Categories</h4>
+                        <ul>
+                            <li><strong>Information Retrieval:</strong> Search, databases, RAG systems</li>
+                            <li><strong>Computation:</strong> Calculators, code execution, data analysis</li>
+                            <li><strong>Communication:</strong> Email, messaging, notifications</li>
+                            <li><strong>File Operations:</strong> Read, write, modify documents</li>
+                            <li><strong>Web Interaction:</strong> Browser automation, API calls</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Function Calling Pattern</h4>
+                        <ol>
+                            <li>Define available functions with schemas</li>
+                            <li>LLM decides which function to call</li>
+                            <li>Extract parameters from context</li>
+                            <li>Execute function in environment</li>
+                            <li>Return results to LLM</li>
+                            <li>Continue conversation with results</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Agent Frameworks -->
+            <div class="slide">
+                <h2>Popular Agent Frameworks</h2>
+                <table>
+                    <tr>
+                        <th>Framework</th>
+                        <th>Key Features</th>
+                        <th>Best For</th>
+                    </tr>
+                    <tr>
+                        <td><strong>LangGraph</strong></td>
+                        <td>State machines, cycles, human-in-loop</td>
+                        <td>Complex workflows, production systems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AutoGPT</strong></td>
+                        <td>Autonomous goal pursuit, self-prompting</td>
+                        <td>Open-ended tasks, research</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CrewAI</strong></td>
+                        <td>Multi-agent collaboration, role assignment</td>
+                        <td>Team-based workflows</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Microsoft AutoGen</strong></td>
+                        <td>Conversable agents, group chat</td>
+                        <td>Multi-agent conversations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OpenAI Assistants</strong></td>
+                        <td>Managed threads, built-in tools, retrieval</td>
+                        <td>Quick prototypes, managed infrastructure</td>
+                    </tr>
+                </table>
+                <div class="warning-box">
+                    <p><strong>Important:</strong> Agent systems can be unpredictable and may take unexpected actions. Always implement proper safety guardrails, monitoring, and human oversight for production deployments.</p>
+                </div>
+            </div>
+
+            <!-- Slide 13: Agent Challenges -->
+            <div class="slide">
+                <h2>Challenges in Agentic AI</h2>
+                <div class="grid-2">
+                    <div class="error-box">
+                        <h4>Technical Challenges</h4>
+                        <ul>
+                            <li><strong>Long-term Planning:</strong> Difficulty maintaining coherent plans over many steps</li>
+                            <li><strong>Error Propagation:</strong> Early mistakes compound over time</li>
+                            <li><strong>Tool Reliability:</strong> Agents struggle when tools fail or return unexpected results</li>
+                            <li><strong>Context Management:</strong> Keeping relevant information in limited context windows</li>
+                        </ul>
+                    </div>
+                    <div class="warning-box">
+                        <h4>Safety & Control</h4>
+                        <ul>
+                            <li><strong>Unpredictability:</strong> Agents may take unexpected actions</li>
+                            <li><strong>Runaway Behavior:</strong> Infinite loops or excessive API calls</li>
+                            <li><strong>Security Risks:</strong> Potential for malicious tool use</li>
+                            <li><strong>Alignment:</strong> Ensuring agents pursue intended goals</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h4>Best Practices</h4>
+                    <ul class="checklist">
+                        <li>Implement rate limiting and budgets</li>
+                        <li>Add human approval for critical actions</li>
+                        <li>Use simulation environments for testing</li>
+                        <li>Monitor and log all agent actions</li>
+                        <li>Design clear success/failure criteria</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 14: Section 7.3 Title -->
+            <div class="slide">
+                <h1>7.3 Emerging Research Directions</h1>
+                <div class="section-badge">Section 7.3</div>
+                <div class="highlight">
+                    <h3>The Cutting Edge of Generative AI</h3>
+                    <p>Exploring the latest research trends, breakthrough techniques, and future directions that will shape the next generation of AI systems.</p>
+                </div>
+            </div>
+
+            <!-- Slide 15: Research Frontier 1 - Reasoning -->
+            <div class="slide">
+                <h2>Advanced Reasoning Capabilities</h2>
+                <div class="principle-box">
+                    <h4>Chain-of-Thought & Beyond</h4>
+                    <p>Teaching models to think step-by-step has dramatically improved complex reasoning tasks.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Current Approaches</h4>
+                        <ul>
+                            <li><strong>Chain-of-Thought (CoT):</strong> Explicit reasoning steps</li>
+                            <li><strong>Tree of Thoughts:</strong> Exploring multiple reasoning paths</li>
+                            <li><strong>Graph of Thoughts:</strong> Non-linear reasoning structures</li>
+                            <li><strong>Self-Consistency:</strong> Sampling multiple reasoning paths</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Emerging Techniques</h4>
+                        <ul>
+                            <li><strong>Process Reward Models:</strong> Supervising reasoning process, not just outcomes</li>
+                            <li><strong>Inference-time Compute:</strong> Extended thinking during generation</li>
+                            <li><strong>Metacognition:</strong> Models reasoning about their own reasoning</li>
+                            <li><strong>Symbolic Integration:</strong> Hybrid neural-symbolic systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Research Frontier 2 - Efficiency -->
+            <div class="slide">
+                <h2>Efficiency & Scalability Research</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>Model Compression</h4>
+                        <ul>
+                            <li><strong>Quantization:</strong> 4-bit, 3-bit, 1-bit models</li>
+                            <li><strong>Pruning:</strong> Removing unnecessary parameters</li>
+                            <li><strong>Distillation:</strong> Training smaller models from larger ones</li>
+                            <li><strong>Sparse Models:</strong> Mixture of Experts (MoE)</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Training Efficiency</h4>
+                        <ul>
+                            <li><strong>Flash Attention:</strong> Memory-efficient attention mechanisms</li>
+                            <li><strong>Gradient Checkpointing:</strong> Trade compute for memory</li>
+                            <li><strong>Mixed Precision:</strong> FP16, BF16 training</li>
+                            <li><strong>Zero Redundancy Optimizer:</strong> Distributed training optimization</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Context Length Extension</h4>
+                        <ul>
+                            <li><strong>RoPE Scaling:</strong> Extending rotary embeddings</li>
+                            <li><strong>ALiBi:</strong> Attention with Linear Biases</li>
+                            <li><strong>Sparse Attention:</strong> Longformer, BigBird patterns</li>
+                            <li><strong>Retrieval Augmentation:</strong> Infinite context via RAG</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Breakthrough:</strong> Models like Claude and Gemini now support 100K-200K+ token contexts, enabling processing of entire codebases, books, and long documents.</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 (18): AI Alignment Research -->
+            <div class="slide">
+                <h2>AI Alignment & Safety</h2>
+                <div class="highlight">
+                    <h3>Ensuring AI Systems are Helpful, Harmless, and Honest</h3>
+                    <p>Alignment research focuses on making AI systems that reliably do what humans intend while avoiding harmful behaviors.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Current Techniques</h4>
+                        <ul>
+                            <li><strong>RLHF:</strong> Reinforcement Learning from Human Feedback</li>
+                            <li><strong>Constitutional AI:</strong> Self-critique against principles</li>
+                            <li><strong>Red Teaming:</strong> Adversarial testing for vulnerabilities</li>
+                            <li><strong>Interpretability:</strong> Understanding model internals</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Open Problems</h4>
+                        <ul>
+                            <li><strong>Scalable Oversight:</strong> Supervising superhuman AI</li>
+                            <li><strong>Robustness:</strong> Resisting jailbreaks and adversarial attacks</li>
+                            <li><strong>Value Learning:</strong> Inferring human preferences accurately</li>
+                            <li><strong>Long-term Safety:</strong> Ensuring safe behavior as capabilities increase</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 (19): Other Research Frontiers -->
+            <div class="slide">
+                <h2>Other Exciting Research Areas</h2>
+                <div class="grid-3">
+                    <div class="box">
+                        <h4>🧬 Code Generation</h4>
+                        <p>Models that write, debug, and optimize code</p>
+                        <ul style="margin-top: 10px;">
+                            <li>AlphaCode, CodeLlama</li>
+                            <li>Program synthesis</li>
+                            <li>Automated debugging</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>🔬 Scientific AI</h4>
+                        <p>AI for scientific discovery</p>
+                        <ul style="margin-top: 10px;">
+                            <li>AlphaFold for proteins</li>
+                            <li>Material discovery</li>
+                            <li>Mathematical reasoning</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>🎮 Embodied AI</h4>
+                        <p>AI in physical or simulated worlds</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Robotics integration</li>
+                            <li>Virtual agents</li>
+                            <li>Simulation-to-reality</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="box">
+                        <h4>🌐 Multilingual & Cross-lingual</h4>
+                        <p>Better support for low-resource languages, cross-lingual transfer, and culturally-aware models</p>
+                    </div>
+                    <div class="box">
+                        <h4>⚡ On-device AI</h4>
+                        <p>Running powerful models on smartphones, edge devices, and without cloud connectivity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 (20): Section 7.4 Title -->
+            <div class="slide">
+                <h1>7.4 Self-hosting LLMs</h1>
+                <div class="section-badge">Section 7.4</div>
+                <div class="highlight">
+                    <h3>Running Your Own Language Models</h3>
+                    <p>Self-hosting LLMs gives you complete control over data privacy, customization, and costs, but requires technical infrastructure and expertise.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>Why Self-host?</strong> Data privacy, cost control at scale, offline operation, full customization, no rate limits, and compliance requirements.</p>
+                </div>
+            </div>
+
+            <!-- Slide 6 (21): Hardware Requirements -->
+            <div class="slide">
+                <h2>Hardware Requirements</h2>
+                <div class="framework-section">
+                    <h3>Estimating VRAM Needs</h3>
+                    <p><strong>Rule of Thumb:</strong> Model size in billions × 2 bytes (FP16) = VRAM needed in GB</p>
+                    <p style="margin-top: 10px;"><em>Example: 7B model × 2 = 14GB VRAM minimum</em></p>
+                </div>
+                <table>
+                    <tr>
+                        <th>Model Size</th>
+                        <th>FP16 VRAM</th>
+                        <th>4-bit VRAM</th>
+                        <th>Recommended GPU</th>
+                    </tr>
+                    <tr>
+                        <td>7B (e.g., Llama 2 7B)</td>
+                        <td>~14 GB</td>
+                        <td>~4 GB</td>
+                        <td>RTX 3060 12GB, RTX 4060 Ti 16GB</td>
+                    </tr>
+                    <tr>
+                        <td>13B (e.g., Llama 2 13B)</td>
+                        <td>~26 GB</td>
+                        <td>~7 GB</td>
+                        <td>RTX 3090 24GB, RTX 4090 24GB</td>
+                    </tr>
+                    <tr>
+                        <td>30-34B</td>
+                        <td>~60 GB</td>
+                        <td>~16 GB</td>
+                        <td>A100 40GB, Multi-GPU setup</td>
+                    </tr>
+                    <tr>
+                        <td>70B (e.g., Llama 2 70B)</td>
+                        <td>~140 GB</td>
+                        <td>~35 GB</td>
+                        <td>A100 80GB × 2, H100 80GB</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Slide 7 (22): Popular Models for Self-hosting -->
+            <div class="slide">
+                <h2>Popular Open Models for Self-hosting</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Llama Family (Meta)</h4>
+                        <ul>
+                            <li><strong>Llama 3.1:</strong> 8B, 70B, 405B variants</li>
+                            <li><strong>Llama 3.2:</strong> Vision models, lightweight variants</li>
+                            <li>Instruction-tuned versions available</li>
+                            <li>Strong general-purpose performance</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Mistral AI Models</h4>
+                        <ul>
+                            <li><strong>Mistral 7B:</strong> Efficient, powerful 7B model</li>
+                            <li><strong>Mixtral 8×7B:</strong> MoE architecture, 56B total</li>
+                            <li>Apache 2.0 license</li>
+                            <li>Excellent efficiency</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-3" style="margin-top: 20px;">
+                    <div class="box">
+                        <h4>Falcon (TII)</h4>
+                        <p>7B, 40B, 180B models with strong performance</p>
+                    </div>
+                    <div class="box">
+                        <h4>Phi (Microsoft)</h4>
+                        <p>Small but powerful models (1.3B-3.8B)</p>
+                    </div>
+                    <div class="box">
+                        <h4>Qwen (Alibaba)</h4>
+                        <p>Multilingual models with strong coding abilities</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8 (23): Deployment Tools -->
+            <div class="slide">
+                <h2>Self-hosting Tools & Frameworks</h2>
+                <table>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Best For</th>
+                        <th>Key Features</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ollama</strong></td>
+                        <td>Easy local deployment</td>
+                        <td>One-command installation, model library, REST API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>vLLM</strong></td>
+                        <td>Production inference</td>
+                        <td>PagedAttention, high throughput, OpenAI-compatible API</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Text Generation Inference (TGI)</strong></td>
+                        <td>Hugging Face models</td>
+                        <td>Optimized serving, streaming, token authentication</td>
+                    </tr>
+                    <tr>
+                        <td><strong>llama.cpp</strong></td>
+                        <td>CPU/consumer GPU</td>
+                        <td>Quantization, low memory, cross-platform</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LM Studio</strong></td>
+                        <td>Desktop GUI</td>
+                        <td>User-friendly, model discovery, local chat interface</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LocalAI</strong></td>
+                        <td>OpenAI drop-in replacement</td>
+                        <td>API compatibility, multi-model, self-contained</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Slide 9 (24): Quantization Techniques -->
+            <div class="slide">
+                <h2>Model Quantization</h2>
+                <div class="highlight">
+                    <h3>Reducing Model Size & Memory Requirements</h3>
+                    <p>Quantization converts model weights from high precision (FP16/32) to lower precision (INT8/4) to reduce memory and increase speed.</p>
+                </div>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>Quantization Methods</h4>
+                        <ul>
+                            <li><strong>GPTQ:</strong> Post-training quantization, 4-bit, fast inference</li>
+                            <li><strong>GGUF:</strong> llama.cpp format, 2-8 bit, CPU-friendly</li>
+                            <li><strong>AWQ:</strong> Activation-aware, preserves important weights</li>
+                            <li><strong>bitsandbytes:</strong> 8-bit, 4-bit quantization library</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Precision Trade-offs</h4>
+                        <ul>
+                            <li><strong>FP16:</strong> Full quality, 2× memory of FP32</li>
+                            <li><strong>8-bit:</strong> Minimal quality loss, 2× savings</li>
+                            <li><strong>4-bit:</strong> Small quality loss, 4× savings</li>
+                            <li><strong>3-bit/2-bit:</strong> Noticeable degradation, experimental</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Practical Tip:</strong> For most use cases, 4-bit quantization (GPTQ or GGUF Q4) provides excellent quality while making large models accessible on consumer hardware.</p>
+                </div>
+            </div>
+
+            <!-- Slide 10 (25): Deployment Considerations -->
+            <div class="slide">
+                <h2>Production Deployment Considerations</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Performance Optimization</h4>
+                        <ul>
+                            <li><strong>Batching:</strong> Process multiple requests together</li>
+                            <li><strong>Caching:</strong> KV cache for efficient generation</li>
+                            <li><strong>Load Balancing:</strong> Distribute across multiple instances</li>
+                            <li><strong>Streaming:</strong> Token-by-token output for responsiveness</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Infrastructure</h4>
+                        <ul>
+                            <li><strong>Monitoring:</strong> Track latency, throughput, errors</li>
+                            <li><strong>Scaling:</strong> Auto-scale based on demand</li>
+                            <li><strong>Security:</strong> Authentication, rate limiting, input validation</li>
+                            <li><strong>Logging:</strong> Track usage, debug issues</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <h4>Common Pitfalls</h4>
+                    <ul class="checklist">
+                        <li>Underestimating memory requirements (add 20% buffer)</li>
+                        <li>Not implementing timeout mechanisms</li>
+                        <li>Ignoring prompt injection vulnerabilities</li>
+                        <li>Insufficient error handling and fallbacks</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 11 (26): Section 7.5 Title -->
+            <div class="slide">
+                <h1>7.5 Finetuning LLMs</h1>
+                <div class="section-badge">Section 7.5</div>
+                <div class="highlight">
+                    <h3>Customizing Models for Your Use Case</h3>
+                    <p>Finetuning adapts pre-trained models to specific tasks, domains, or behaviors by training on targeted datasets.</p>
+                </div>
+                <div class="quote-box">
+                    "Finetuning is the bridge between general-purpose foundation models and specialized, production-ready AI systems."
+                </div>
+            </div>
+
+            <!-- Slide 12 (27): Why Finetune? -->
+            <div class="slide">
+                <h2>When to Finetune vs. Use Prompt Engineering</h2>
+                <div class="two-column">
+                    <div class="success-box">
+                        <h4>Use Prompt Engineering When:</h4>
+                        <ul>
+                            <li>Task is well-defined and examples fit in context</li>
+                            <li>Need fast iteration and flexibility</li>
+                            <li>Limited training data available</li>
+                            <li>Model already performs reasonably well</li>
+                            <li>Budget/time constraints exist</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>Finetune When:</h4>
+                        <ul>
+                            <li>Need consistent behavior across many requests</li>
+                            <li>Domain-specific knowledge not in base model</li>
+                            <li>Have quality training dataset (100s-1000s examples)</li>
+                            <li>Need to reduce latency/cost per request</li>
+                            <li>Specific output format or style required</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="principle-box">
+                    <h4>The Hierarchy of Adaptation</h4>
+                    <p><strong>1. Prompt Engineering</strong> → <strong>2. Few-shot Learning</strong> → <strong>3. RAG</strong> → <strong>4. Finetuning</strong> → <strong>5. Pre-training from Scratch</strong></p>
+                    <p style="margin-top: 10px;">Start simple and move right only when necessary!</p>
+                </div>
+            </div>
+
+            <!-- Slide 13 (28): Full Finetuning vs PEFT -->
+            <div class="slide">
+                <h2>Full Finetuning vs. Parameter-Efficient Finetuning</h2>
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Full Finetuning</th>
+                        <th>PEFT (LoRA/QLoRA)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Parameters Updated</strong></td>
+                        <td>All model parameters</td>
+                        <td>Small adapter layers (0.1-1%)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Memory Required</strong></td>
+                        <td>Very high (multiple copies)</td>
+                        <td>Much lower (base model + adapters)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Training Time</strong></td>
+                        <td>Slow</td>
+                        <td>Fast</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GPU Requirements</strong></td>
+                        <td>A100/H100 for large models</td>
+                        <td>Consumer GPUs sufficient</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Storage</strong></td>
+                        <td>Full model copy per task</td>
+                        <td>Small adapter files (MBs)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Use Case</strong></td>
+                        <td>Major domain shift</td>
+                        <td>Most finetuning scenarios</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Slide 14 (29): LoRA & QLoRA -->
+            <div class="slide">
+                <h2>LoRA & QLoRA: Efficient Finetuning</h2>
+                <div class="principle-box">
+                    <h4>Low-Rank Adaptation (LoRA)</h4>
+                    <p>LoRA freezes the base model and trains small adapter matrices that are added to attention layers. Instead of updating all weights, it learns low-rank decomposition matrices.</p>
+                    <p style="margin-top: 10px;"><strong>Key Innovation:</strong> W' = W + BA (where B and A are small, low-rank matrices)</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>LoRA Benefits</h4>
+                        <ul>
+                            <li>Reduce trainable parameters by 10,000×</li>
+                            <li>Faster training and lower GPU memory</li>
+                            <li>Swap adapters for different tasks</li>
+                            <li>No inference latency overhead</li>
+                            <li>Maintain base model quality</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>QLoRA Enhancement</h4>
+                        <ul>
+                            <li>Quantize base model to 4-bit</li>
+                            <li>Train LoRA adapters in higher precision</li>
+                            <li>Finetune 70B models on single consumer GPU</li>
+                            <li>Minimal quality degradation</li>
+                            <li>Democratizes large model finetuning</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Practical Example:</strong> QLoRA enables finetuning Llama 2 70B on a single RTX 4090 (24GB VRAM), which would otherwise require 4-8× A100 GPUs with full finetuning.</p>
+                </div>
+            </div>
+
+            <!-- Slide 15 (30): Finetuning Process -->
+            <div class="slide">
+                <h2>The Finetuning Process</h2>
+                <div class="framework-section">
+                    <h3>Step-by-Step Workflow</h3>
+                    <ol style="margin-left: 35px; margin-top: 15px;">
+                        <li><strong>Define Objective:</strong> What specific behavior or knowledge do you want?</li>
+                        <li><strong>Prepare Dataset:</strong> Collect and format high-quality examples</li>
+                        <li><strong>Choose Base Model:</strong> Select appropriate size and architecture</li>
+                        <li><strong>Configure Training:</strong> Set hyperparameters (learning rate, epochs, batch size)</li>
+                        <li><strong>Train:</strong> Monitor loss curves and validation metrics</li>
+                        <li><strong>Evaluate:</strong> Test on held-out data, compare to baseline</li>
+                        <li><strong>Iterate:</strong> Refine dataset and hyperparameters based on results</li>
+                        <li><strong>Deploy:</strong> Serve the finetuned model or adapter</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Slide 16 (31): Dataset Preparation -->
+            <div class="slide">
+                <h2>Dataset Preparation for Finetuning</h2>
+                <div class="highlight">
+                    <h3>Quality Over Quantity</h3>
+                    <p>A smaller dataset of high-quality, diverse examples typically outperforms a large dataset of mediocre examples.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Data Format</h4>
+                        <p><strong>Instruction Format (Most Common):</strong></p>
+                        <ul style="margin-top: 10px;">
+                            <li>System prompt (optional)</li>
+                            <li>User instruction/question</li>
+                            <li>Assistant response</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Example:</strong> Alpaca, ShareGPT format</p>
+                    </div>
+                    <div class="box">
+                        <h4>Dataset Size Guidelines</h4>
+                        <ul>
+                            <li><strong>Minimum:</strong> 100-200 quality examples</li>
+                            <li><strong>Sweet Spot:</strong> 1,000-10,000 examples</li>
+                            <li><strong>Diminishing Returns:</strong> Beyond 50K</li>
+                            <li><strong>Diversity:</strong> More important than size</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <h4>Common Data Quality Issues</h4>
+                    <ul class="checklist">
+                        <li>Inconsistent formatting across examples</li>
+                        <li>Duplicates or near-duplicates</li>
+                        <li>Factual errors in training data</li>
+                        <li>Biased or toxic content</li>
+                        <li>Too similar to base model's existing knowledge</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 17 (32): Hyperparameters -->
+            <div class="slide">
+                <h2>Key Hyperparameters for Finetuning</h2>
+                <table>
+                    <tr>
+                        <th>Hyperparameter</th>
+                        <th>Typical Range</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Learning Rate</strong></td>
+                        <td>1e-5 to 5e-4</td>
+                        <td>LoRA can use higher LR than full finetuning; start conservative</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Batch Size</strong></td>
+                        <td>4-32</td>
+                        <td>Larger is better but limited by GPU memory</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Epochs</strong></td>
+                        <td>1-5</td>
+                        <td>More epochs can cause overfitting; monitor validation loss</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LoRA Rank (r)</strong></td>
+                        <td>8-64</td>
+                        <td>Higher rank = more capacity but slower; 16 is common</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LoRA Alpha</strong></td>
+                        <td>16-32</td>
+                        <td>Scaling factor; often set to 2× rank</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Warmup Steps</strong></td>
+                        <td>5-10% of total</td>
+                        <td>Gradually increase LR to stabilize training</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Slide 18 (33): Finetuning Tools -->
+            <div class="slide">
+                <h2>Popular Finetuning Frameworks</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Hugging Face Libraries</h4>
+                        <ul>
+                            <li><strong>Transformers:</strong> Core library for models</li>
+                            <li><strong>PEFT:</strong> Parameter-Efficient Fine-Tuning (LoRA, QLoRA)</li>
+                            <li><strong>TRL:</strong> Transformer Reinforcement Learning (RLHF, DPO)</li>
+                            <li><strong>Accelerate:</strong> Distributed training utilities</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>Other Frameworks</h4>
+                        <ul>
+                            <li><strong>Axolotl:</strong> User-friendly YAML configs</li>
+                            <li><strong>LLaMA-Factory:</strong> GUI for finetuning</li>
+                            <li><strong>Unsloth:</strong> 2× faster finetuning</li>
+                            <li><strong>Ludwig:</strong> Low-code ML platform</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Recommended Starting Point:</strong> Hugging Face PEFT + Transformers provides the most flexibility and community support. Axolotl is great for quick experimentation with configs.</p>
+                </div>
+            </div>
+
+            <!-- Slide 19 (34): Evaluation -->
+            <div class="slide">
+                <h2>Evaluating Finetuned Models</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>Quantitative Metrics</h4>
+                        <ul>
+                            <li><strong>Perplexity:</strong> Lower is better (language modeling)</li>
+                            <li><strong>Task-specific:</strong> Accuracy, F1, BLEU, ROUGE</li>
+                            <li><strong>Benchmarks:</strong> MMLU, HumanEval, MT-Bench</li>
+                            <li><strong>Loss Curves:</strong> Monitor training and validation loss</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Qualitative Evaluation</h4>
+                        <ul>
+                            <li><strong>Human Review:</strong> Sample outputs manually</li>
+                            <li><strong>A/B Testing:</strong> Compare to base model</li>
+                            <li><strong>Domain Expert Review:</strong> Specialist evaluation</li>
+                            <li><strong>Red Teaming:</strong> Test edge cases and failures</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <h4>Watch for These Issues</h4>
+                    <ul>
+                        <li><strong>Overfitting:</strong> Perfect on training data, poor on new examples</li>
+                        <li><strong>Catastrophic Forgetting:</strong> Loss of general capabilities</li>
+                        <li><strong>Hallucination Increase:</strong> Making up information more frequently</li>
+                        <li><strong>Style Drift:</strong> Unwanted changes in tone or behavior</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 20 (35): Advanced Techniques -->
+            <div class="slide">
+                <h2>Advanced Finetuning Techniques</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>DPO</h4>
+                        <p><strong>Direct Preference Optimization</strong></p>
+                        <p style="margin-top: 10px;">Simpler alternative to RLHF, trains directly on preference pairs</p>
+                    </div>
+                    <div class="card">
+                        <h4>RLHF</h4>
+                        <p><strong>Reinforcement Learning from Human Feedback</strong></p>
+                        <p style="margin-top: 10px;">Train reward model, then optimize policy with RL</p>
+                    </div>
+                    <div class="card">
+                        <h4>Mixture of Adapters</h4>
+                        <p><strong>Multi-task Learning</strong></p>
+                        <p style="margin-top: 10px;">Train multiple LoRA adapters for different tasks</p>
+                    </div>
+                </div>
+                <div class="principle-box" style="margin-top: 20px;">
+                    <h4>Continued Pre-training</h4>
+                    <p>For domain adaptation, continue pre-training on domain-specific unlabeled text before instruction finetuning. This is particularly effective for specialized domains like medicine, law, or code.</p>
+                </div>
+            </div>
+
+            <!-- Slide 21 (36): Practical Example -->
+            <div class="slide">
+                <h2>Practical Finetuning Example</h2>
+                <div class="highlight">
+                    <h3>Use Case: Customer Support Chatbot</h3>
+                    <p>Fine-tuning a 7B model to handle company-specific customer inquiries with proper tone and accurate product information.</p>
+                </div>
+                <div class="framework-section">
+                    <h4>Implementation Steps</h4>
+                    <ol style="margin-left: 35px; margin-top: 15px;">
+                        <li><strong>Data Collection:</strong> 2,000 real customer conversations (anonymized)</li>
+                        <li><strong>Base Model:</strong> Mistral 7B Instruct (strong baseline)</li>
+                        <li><strong>Method:</strong> QLoRA with rank=16, alpha=32</li>
+                        <li><strong>Training:</strong> 3 epochs, learning rate 2e-4, batch size 8</li>
+                        <li><strong>Hardware:</strong> Single RTX 4090 (24GB), 6 hours training</li>
+                        <li><strong>Results:</strong> 85% accuracy on test set, 40% faster than GPT-4</li>
+                        <li><strong>Deployment:</strong> vLLM serving with 50ms latency</li>
+                    </ol>
+                </div>
+                <div class="success-box">
+                    <p><strong>Outcome:</strong> Reduced API costs by 90%, improved response relevance, maintained data privacy, and achieved sub-second response times.</p>
+                </div>
+            </div>
+
+            <!-- Slide 22 (37): Best Practices -->
+            <div class="slide">
+                <h2>Finetuning Best Practices</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Before Training</h4>
+                        <ul class="checklist">
+                            <li>Start with prompt engineering baseline</li>
+                            <li>Curate high-quality, diverse dataset</li>
+                            <li>Split data into train/validation/test</li>
+                            <li>Document data sources and preprocessing</li>
+                            <li>Choose appropriate base model for task</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>During Training</h4>
+                        <ul class="checklist">
+                            <li>Monitor both training and validation loss</li>
+                            <li>Save checkpoints regularly</li>
+                            <li>Use early stopping to prevent overfitting</li>
+                            <li>Log hyperparameters for reproducibility</li>
+                            <li>Sample outputs periodically for quality check</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 20px;">
+                    <h4>After Training</h4>
+                    <ul class="checklist">
+                        <li>Compare to base model on diverse test cases</li>
+                        <li>Test edge cases and potential failure modes</li>
+                        <li>Validate on real-world data, not just test set</li>
+                        <li>Document model limitations and known issues</li>
+                        <li>Plan for monitoring and retraining schedule</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 23 (38): Unit Summary -->
+            <div class="slide">
+                <h1>Unit 7 Summary</h1>
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>Multimodal AI (7.1)</h4>
+                        <ul>
+                            <li>Vision-language models</li>
+                            <li>Cross-attention architectures</li>
+                            <li>Applications across modalities</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Agentic Systems (7.2)</h4>
+                        <ul>
+                            <li>ReAct and agent patterns</li>
+                            <li>Tool use and function calling</li>
+                            <li>Safety and oversight</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Research Directions (7.3)</h4>
+                        <ul>
+                            <li>Advanced reasoning techniques</li>
+                            <li>Efficiency and scalability</li>
+                            <li>AI alignment and safety</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>Self-hosting & Finetuning (7.4-7.5)</h4>
+                        <ul>
+                            <li>Running open models locally</li>
+                            <li>LoRA and QLoRA</li>
+                            <li>Production deployment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 24 (39): Key Takeaways -->
+            <div class="slide">
+                <h2>Key Takeaways from Unit 7</h2>
+                <div class="principle-box">
+                    <h4>1. Multimodal is the Future</h4>
+                    <p>AI systems are moving beyond text to understand and generate across multiple modalities, enabling richer and more natural interactions.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>2. Agents Extend Capabilities</h4>
+                    <p>Agentic systems that can plan, use tools, and take actions represent a paradigm shift from passive assistants to active problem-solvers.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>3. Efficiency Enables Access</h4>
+                    <p>Techniques like quantization, LoRA, and optimized inference are democratizing access to powerful AI capabilities.</p>
+                </div>
+                <div class="principle-box">
+                    <h4>4. Customization Matters</h4>
+                    <p>Finetuning and self-hosting give you control over performance, privacy, and costs for production applications.</p>
+                </div>
+            </div>
+
+            <!-- Slide 25 (40): Future Outlook -->
+            <div class="slide">
+                <h2>Future Outlook & Trends</h2>
+                <div class="highlight">
+                    <h3>Where is Generative AI Heading?</h3>
+                </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <h4>🚀 Scaling</h4>
+                        <p>Larger models with trillions of parameters and longer contexts</p>
+                    </div>
+                    <div class="card">
+                        <h4>⚡ Efficiency</h4>
+                        <p>Smaller, faster models matching current large model performance</p>
+                    </div>
+                    <div class="card">
+                        <h4>🤖 Autonomy</h4>
+                        <p>More capable agents handling complex, multi-step tasks</p>
+                    </div>
+                    <div class="card">
+                        <h4>🌐 Multimodal</h4>
+                        <p>Seamless any-to-any generation across all modalities</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔒 Safety</h4>
+                        <p>Better alignment, robustness, and interpretability</p>
+                    </div>
+                    <div class="card">
+                        <h4>🌍 Accessibility</h4>
+                        <p>Open models, on-device AI, democratized access</p>
+                    </div>
+                </div>
+                <div class="quote-box" style="margin-top: 20px;">
+                    "We're still in the early days of generative AI. The most transformative applications haven't been built yet."
+                </div>
+            </div>
+
+            <!-- Slide 26 (41): Resources & Next Steps -->
+            <div class="slide">
+                <h2>Resources for Further Learning</h2>
+                <div class="two-column">
+                    <div class="box">
+                        <h4>📚 Research Papers</h4>
+                        <ul>
+                            <li>Attention is All You Need (Transformers)</li>
+                            <li>GPT-4 Technical Report</li>
+                            <li>LoRA: Low-Rank Adaptation</li>
+                            <li>Constitutional AI (Anthropic)</li>
+                            <li>ReAct: Synergizing Reasoning and Acting</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>🛠️ Practical Resources</h4>
+                        <ul>
+                            <li>Hugging Face Documentation</li>
+                            <li>LangChain / LangGraph Tutorials</li>
+                            <li>Ollama Quick Start</li>
+                            <li>Axolotl Finetuning Guide</li>
+                            <li>vLLM Deployment Docs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="success-box" style="margin-top: 20px;">
+                    <h4>Recommended Next Steps</h4>
+                    <ul class="checklist">
+                        <li>Experiment with multimodal models (GPT-4V, Claude)</li>
+                        <li>Build a simple agent with tool use</li>
+                        <li>Deploy an open model locally with Ollama</li>
+                        <li>Finetune a small model on a custom dataset</li>
+                        <li>Stay current with research (arXiv, AI conferences)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 27 (42): Final Slide -->
+            <div class="slide title-slide">
+                <h1>Thank You!</h1>
+                <p>Unit 7: Advanced Topics in Generative AI</p>
+                <p style="margin-top: 30px; font-size: 1.3em;">Keep Learning, Keep Building! 🚀</p>
+                <div style="margin-top: 50px; font-size: 1.1em;">
+                    <p>Questions? Discussion? Let's explore together!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-counter">
+            <span id="current-slide">1</span> / <span id="total-slides">27</span>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+            <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+        </div>
+        </main>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+</body>
+</html>

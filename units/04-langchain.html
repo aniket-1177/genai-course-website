@@ -1,0 +1,1537 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangChain Framework and Applications</title>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body>
+<div class="course-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>GenAI Mastery</h2>
+            <ul class="unit-list">
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="01-python-fundamentals.html">1. Python Fundamentals</a></li>
+                <li><a href="02-llm-foundations.html">2. Foundations of LLMs</a></li>
+                <li><a href="03-prompt-engineering.html" >3. Prompt Engineering</a></li>
+                <li><a href="04-langchain.html" class="active">4. LangChain</a></li>
+                <li><a href="05-rag.html">5. Retrieval Augmented Generation</a></li>
+                <li><a href="06-ethical-ai.html">6. Ethical & Responsible AI</a></li>
+                <li><a href="07-advanced-genai.html">7. Advanced Topics</a></li>
+            </ul>
+        </aside>
+    <!-- Main presentation area -->
+        <main class="main-content">
+            <div class="presentation-container">
+                <!-- Slide 1: Title -->
+                <div class="slide active title-slide">
+                    <h1>🔗 LangChain Framework & Applications</h1>
+                    <p>Unit 4: Building Production-Ready GenAI Apps</p>
+                    <p style="margin-top: 30px; font-size: 1.2em;">From Simple Chains to Complex AI Systems</p>
+                </div>
+
+                <!-- Slide 2: Unit Overview -->
+                <div class="slide">
+                    <h2>📚 What We'll Build Together</h2>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>Your Journey</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            We've learned prompts. Now let's chain them together to build <strong>real applications</strong>!
+                        </p>
+                    </div>
+                    <div class="grid-2" style="margin-top: 25px;">
+                        <div class="box">
+                            <h4>🔧 What You'll Learn</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>LangChain architecture</li>
+                                <li>Chaining LLM calls</li>
+                                <li>Memory for conversations</li>
+                                <li>Agents with tools</li>
+                                <li>Document processing</li>
+                                <li>Production apps</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🏗️ What You'll Build</h4>
+                            <ul style="margin-top: 10px;">
+                                <li>Multi-step AI workflows</li>
+                                <li>Chatbots with memory</li>
+                                <li>Document Q&A systems</li>
+                                <li>Autonomous agents</li>
+                                <li>Complex pipelines</li>
+                                <li>Real applications!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 25px;">
+                        <p><strong>🎯 By the end:</strong> You'll have the skills to build production-ready GenAI applications that companies actually use!</p>
+                    </div>
+                </div>
+
+        <!-- Slide 3: Why LangChain -->
+        <div class="slide">
+            <h2>🤔 Why LangChain?</h2>
+            
+            <h3>The Problem Without LangChain</h3>
+            <div class="code-block">
+                <pre><code><span class="comment"># Without LangChain - messy, repetitive code</span>
+        <span class="keyword">import</span> openai
+
+        response1 = openai.ChatCompletion.create(...)
+        result1 = response1[<span class="string">'choices'</span>][0][<span class="string">'message'</span>][<span class="string">'content'</span>]
+
+        response2 = openai.ChatCompletion.create(
+            messages=[{<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: result1}]
+        )
+        result2 = response2[<span class="string">'choices'</span>][0][<span class="string">'message'</span>][<span class="string">'content'</span>]
+
+        <span class="comment"># Managing conversation history manually...</span>
+        <span class="comment"># Handling errors manually...</span>
+        <span class="comment"># Switching models manually...</span></code></pre>
+            </div>
+
+            <h3 style="margin-top: 20px;">With LangChain - Clean & Powerful</h3>
+            <div class="code-block">
+                <pre><code><span class="comment"># With LangChain - clean, composable</span>
+        <span class="keyword">from</span> langchain <span class="keyword">import</span> LLMChain, PromptTemplate
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+
+        chain = LLMChain(llm=ChatOpenAI(), prompt=my_prompt)
+        result = chain.run(input_text)
+
+        <span class="comment"># Memory, error handling, model switching - all built in!</span></code></pre>
+            </div>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>🧩 Composable</h4>
+                            <p>Build complex flows from simple components</p>
+                        </div>
+                        <div class="card">
+                            <h4>🔄 Reusable</h4>
+                            <p>Write once, use everywhere</p>
+                        </div>
+                        <div class="card">
+                            <h4>🚀 Production-Ready</h4>
+                            <p>Error handling, logging, monitoring</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: ARCHITECTURE -->
+
+                <!-- Slide 4: LangChain Architecture -->
+                <div class="slide">
+                    <span class="section-badge">4.1 LangChain Architecture</span>
+                    <h2>🏗️ LangChain Architecture Overview</h2>
+                    <div class="diagram">
+                        <div class="architecture-box">
+                            <h4 style="color: #1976d2;">LangChain Core Components</h4>
+                        </div>
+                        <div class="grid-3" style="margin-top: 20px;">
+                            <div class="component-box">
+                                <div class="icon-large">🤖</div>
+                                <h4>Models</h4>
+                                <p style="font-size: 0.95em;">LLMs, Chat Models, Embeddings</p>
+                            </div>
+                            <div class="component-box">
+                                <div class="icon-large">📝</div>
+                                <h4>Prompts</h4>
+                                <p style="font-size: 0.95em;">Templates, Examples, Selectors</p>
+                            </div>
+                            <div class="component-box">
+                                <div class="icon-large">⛓️</div>
+                                <h4>Chains</h4>
+                                <p style="font-size: 0.95em;">Sequential, Parallel, Router</p>
+                            </div>
+                            <div class="component-box">
+                                <div class="icon-large">🧠</div>
+                                <h4>Memory</h4>
+                                <p style="font-size: 0.95em;">Buffer, Summary, Vector Store</p>
+                            </div>
+                            <div class="component-box">
+                                <div class="icon-large">🤝</div>
+                                <h4>Agents</h4>
+                                <p style="font-size: 0.95em;">ReAct, OpenAI Functions, Plan-Execute</p>
+                            </div>
+                            <div class="component-box">
+                                <div class="icon-large">🔧</div>
+                                <h4>Tools</h4>
+                                <p style="font-size: 0.95em;">Search, Calculators, APIs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Think of it as:</strong> LEGO blocks for AI applications. Each component snaps together!</p>
+                    </div>
+                </div>
+
+        <!-- Slide 5: Core Components Deep Dive -->
+        <div class="slide">
+            <span class="section-badge">4.1 LangChain Architecture</span>
+            <h2>🔍 Core Components Explained</h2>
+            
+            <div class="grid-2">
+                <div class="box">
+                    <h4>1. Models (LLMs)</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code><span class="keyword">from</span> langchain_openai <span class="keyword">import</span> ChatOpenAI
+        <span class="keyword">from</span> langchain.llms <span class="keyword">import</span> OpenAI
+
+        <span class="comment"># Chat model (GPT-4, GPT-3.5)</span>
+        chat = ChatOpenAI(model=<span class="string">"gpt-4"</span>)
+
+        <span class="comment"># Completion model</span>
+        llm = OpenAI(temperature=0.7)</code></pre>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Abstraction over different LLM providers</p>
+                </div>
+                
+                <div class="box">
+                    <h4>2. Prompt Templates</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code><span class="keyword">from</span> langchain <span class="keyword">import</span> PromptTemplate
+
+        prompt = PromptTemplate(
+            template=<span class="string">"Explain {topic} to a {audience}"</span>,
+            input_variables=[<span class="string">"topic"</span>, <span class="string">"audience"</span>]
+        )</code></pre>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Reusable prompt structures with variables</p>
+                </div>
+                
+                <div class="box">
+                    <h4>3. Output Parsers</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code><span class="keyword">from</span> langchain.output_parsers <span class="keyword">import</span> PydanticOutputParser
+
+        parser = PydanticOutputParser(
+            pydantic_object=MyDataClass
+        )</code></pre>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Structure LLM outputs into Python objects</p>
+                </div>
+                
+                <div class="box">
+                    <h4>4. Document Loaders</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code><span class="keyword">from</span> langchain.document_loaders <span class="keyword">import</span> PDFLoader
+
+        loader = PDFLoader(<span class="string">"file.pdf"</span>)
+        docs = loader.load()</code></pre>
+                    </div>
+                    <p style="margin-top: 10px; font-size: 0.95em;">Load data from various sources</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Installation & Setup -->
+        <div class="slide">
+            <span class="section-badge">4.1 LangChain Architecture</span>
+            <h2>⚙️ Installation & Setup</h2>
+            
+            <h3>Installing LangChain</h3>
+            <div class="code-block">
+                <pre><code><span class="comment"># Basic installation</span>
+        pip install langchain
+
+        <span class="comment"># With OpenAI</span>
+        pip install langchain openai
+
+        <span class="comment"># With other providers</span>
+        pip install langchain anthropic google-generativeai
+
+        <span class="comment"># All extras</span>
+        pip install langchain[all]</code></pre>
+            </div>
+            
+            <h3 style="margin-top: 20px;">Basic Setup</h3>
+            <div class="code-block">
+                <pre><code><span class="keyword">import</span> os
+        <span class="keyword">from</span> langchain_openai <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># Set API key</span>
+        os.environ[<span class="string">"OPENAI_API_KEY"</span>] = <span class="string">"your-key-here"</span>
+
+        <span class="comment"># Or load from .env file</span>
+        <span class="keyword">from</span> dotenv <span class="keyword">import</span> load_dotenv
+        load_dotenv()
+
+        <span class="comment"># Initialize model</span>
+        llm = ChatOpenAI(temperature=0.7, model=<span class="string">"gpt-4o-mini"</span>)</code></pre>
+            </div>
+            
+            <div class="warning-box" style="margin-top: 20px;">
+                <p><strong>⚠️ Security:</strong> Never commit API keys to Git! Use environment variables or .env files.</p>
+            </div>
+        </div>
+                <!-- SECTION 2: CHAINS -->
+
+                <!-- Slide 7: What Are Chains -->
+                <div class="slide">
+                    <span class="section-badge">4.2 Chains & Sequence Processing</span>
+                    <h2>⛓️ What Are Chains?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Chains</strong> = Sequences of calls to LLMs, tools, or data processing steps
+                        </p>
+                    </div>
+                    <div class="diagram" style="margin-top: 25px;">
+                        <h4>Simple Chain Flow</h4>
+                        <div class="flow-diagram" style="margin-top: 20px;">
+                            <div class="flow-box">
+                                <strong>Input</strong>
+                                <p style="font-size: 0.9em; margin-top: 5px;">"Translate to French"</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">
+                                <strong>Prompt Template</strong>
+                                <p style="font-size: 0.9em; margin-top: 5px;">Format instruction</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">
+                                <strong>LLM</strong>
+                                <p style="font-size: 0.9em; margin-top: 5px;">Generate response</p>
+                            </div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">
+                                <strong>Output</strong>
+                                <p style="font-size: 0.9em; margin-top: 5px;">"Traduire en français"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Types of Chains</h3>
+                    <div class="grid-3" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>LLMChain</h4>
+                            <p>Basic: Prompt + LLM</p>
+                        </div>
+                        <div class="card">
+                            <h4>SequentialChain</h4>
+                            <p>Multiple steps in order</p>
+                        </div>
+                        <div class="card">
+                            <h4>RouterChain</h4>
+                            <p>Choose path based on input</p>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- Slide 8: LLMChain Example -->
+        <div class="slide">
+            <span class="section-badge">4.2 Chains & Sequence Processing</span>
+            <h2>🔗 LLMChain: The Building Block</h2>
+            
+            <h3>Basic LLMChain</h3>
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain_core.prompts <span class="keyword">import</span> PromptTemplate
+        <span class="keyword">from</span> langchain_openai <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># 1. Create prompt template</span>
+        prompt = PromptTemplate(
+            input_variables=[<span class="string">"product"</span>],
+            template=<span class="string">"Generate 3 taglines for {product}"</span>
+        )
+
+        <span class="comment"># 2. Initialize LLM</span>
+        llm = ChatOpenAI(
+            model="gpt-4o-mini",
+            temperature=0.8
+        )
+
+        <span class="comment"># 3. Create chain (LCEL style)</span>
+        chain = chain = prompt | llm
+
+        <span class="comment"># 4. Run chain</span>
+        result = chain.invoke(product=<span class="string">"eco-friendly water bottle"</span>)
+        <span class="keyword">print</span>(result.content)</code></pre>
+            </div>
+            
+            <div class="success-box" style="margin-top: 15px;">
+                <p><strong>Output:</strong></p>
+                <p style="font-family: monospace; margin-top: 10px;">
+                    1. "Hydrate Sustainably, Live Responsibly"<br>
+                    2. "Pure Water, Pure Planet"<br>
+                    3. "Sip Green, Think Clean"
+                </p>
+            </div>
+            
+            <div class="tip-box" style="margin-top: 15px;">
+                <p><strong>💡 Key Benefit:</strong> Reusable! Change the product, same chain works.</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Sequential Chains -->
+        <div class="slide">
+            <span class="section-badge">4.2 Chains & Sequence Processing</span>
+            <h2>📊 Sequential Chains: Multi-Step Processing</h2>
+            
+            <div class="diagram">
+                <h4>Sequential Chain Flow</h4>
+                <div class="flow-diagram" style="margin-top: 20px; flex-direction: column;">
+                    <div class="flow-box" style="width: 100%;">
+                        <strong>Chain 1:</strong> Generate story idea
+                    </div>
+                    <div class="arrow" style="transform: rotate(90deg);">↓</div>
+                    <div class="flow-box" style="width: 100%;">
+                        <strong>Chain 2:</strong> Write opening paragraph
+                    </div>
+                    <div class="arrow" style="transform: rotate(90deg);">↓</div>
+                    <div class="flow-box" style="width: 100%;">
+                        <strong>Chain 3:</strong> Create character description
+                    </div>
+                </div>
+            </div>
+            
+            <div class="code-block" style="margin-top: 20px;">
+                <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> SimpleSequentialChain
+
+        <span class="comment"># Chain 1: Generate idea</span>
+        chain1 = LLMChain(llm=llm, prompt=idea_prompt)
+
+        <span class="comment"># Chain 2: Write opening</span>
+        chain2 = LLMChain(llm=llm, prompt=opening_prompt)
+
+        <span class="comment"># Combine them</span>
+        overall_chain = SimpleSequentialChain(
+            chains=[chain1, chain2],
+            verbose=<span class="keyword">True</span>
+        )
+
+        result = overall_chain.run(<span class="string">"mystery novel"</span>)</code></pre>
+            </div>
+        </div>
+
+        <!-- Slide 10: Prompt Templates Deep Dive -->
+        <div class="slide">
+            <span class="section-badge">4.3 Prompt Templates & LLM Integration</span>
+            <h2>📝 Prompt Templates in LangChain</h2>
+            
+            <h3>Why Templates?</h3>
+            <div class="two-column">
+                <div class="box">
+                    <h4>❌ Without Templates</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code>prompt = <span class="function">f</span><span class="string">"Translate {text} to {lang}"</span>
+
+        <span class="comment"># Hardcoded, not reusable</span>
+        <span class="comment"># String formatting errors</span>
+        <span class="comment"># No validation</span></code></pre>
+                    </div>
+                </div>
+                
+                <div class="box">
+                    <h4>✅ With Templates</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.9em;">
+                        <pre><code>prompt = PromptTemplate(
+            template=<span class="string">"Translate {text} to {lang}"</span>,
+            input_variables=[<span class="string">"text"</span>, <span class="string">"lang"</span>]
+        )
+
+        <span class="comment"># Reusable, validated, composable</span></code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 25px;">Advanced Template Features</h3>
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain <span class="keyword">import</span> PromptTemplate
+
+        <span class="comment"># 1. Basic template</span>
+        basic = PromptTemplate.from_template(<span class="string">"Tell me about {topic}"</span>)
+
+        <span class="comment"># 2. Multi-variable template</span>
+        multi = PromptTemplate(
+            template=<span class="string">"""
+        You are a {role}.
+        Task: {task}
+        Context: {context}
+        Output format: {format}
+        """</span>,
+            input_variables=[<span class="string">"role"</span>, <span class="string">"task"</span>, <span class="string">"context"</span>, <span class="string">"format"</span>]
+        )
+
+        <span class="comment"># 3. Template with few-shot examples</span>
+        few_shot = PromptTemplate(
+            template=<span class="string">"""
+        Examples:
+        {examples}
+        Now do: {input}
+        """</span>,
+            input_variables=[<span class="string">"examples"</span>, <span class="string">"input"</span>]
+        )</code></pre>
+            </div>
+        </div>
+
+        <!-- Slide 11: Chat Prompt Templates -->
+        <div class="slide">
+            <span class="section-badge">4.3 Prompt Templates & LLM Integration</span>
+            <h2>💬 Chat Prompt Templates</h2>
+            
+            <h3>For Chat Models (GPT-4, Claude, etc.)</h3>
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain.prompts <span class="keyword">import</span> ChatPromptTemplate, SystemMessagePromptTemplate, HumanMessagePromptTemplate
+
+        <span class="comment"># System message (sets behavior)</span>
+        system_template = <span class="string">"You are a helpful {role} who {style}."</span>
+        system_message = SystemMessagePromptTemplate.from_template(system_template)
+
+        <span class="comment"># Human message (user input)</span>
+        human_template = <span class="string">"{user_input}"</span>
+        human_message = HumanMessagePromptTemplate.from_template(human_template)
+
+        <span class="comment"># Combine into chat prompt</span>
+        chat_prompt = ChatPromptTemplate.from_messages([
+            system_message,
+            human_message
+        ])
+
+        <span class="comment"># Format and use</span>
+        messages = chat_prompt.format_prompt(
+            role=<span class="string">"Python tutor"</span>,
+            style=<span class="string">"explains with examples"</span>,
+            user_input=<span class="string">"How do I use list comprehensions?"</span>
+        ).to_messages()</code></pre>
+            </div>
+            
+            <div class="success-box" style="margin-top: 15px;">
+                <p><strong>Result:</strong> Properly formatted messages for chat models with system and user roles</p>
+            </div>
+        </div>
+
+                <!-- SECTION 4: MEMORY SYSTEMS -->
+
+                <!-- Slide 12: Why Memory Matters -->
+                <div class="slide">
+                    <span class="section-badge">4.4 Memory Systems in LangChain</span>
+                    <h2>🧠 Why Memory Matters</h2>
+                    <div class="highlight">
+                        <h3>The Problem</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            LLMs are <strong>stateless</strong> - they don't remember previous conversations!
+                        </p>
+                    </div>
+                    <div class="two-column" style="margin-top: 20px;">
+                        <div class="box" style="background: #fff5f5;">
+                            <h4>❌ Without Memory</h4>
+                            <div style="margin-top: 15px; font-family: monospace; font-size: 0.95em;">
+                                <p><strong>User:</strong> "My name is Alice"</p>
+                                <p><strong>AI:</strong> "Nice to meet you, Alice!"</p>
+                                <p style="margin-top: 10px;"><strong>User:</strong> "What's my name?"</p>
+                                <p><strong>AI:</strong> "I don't know your name."</p>
+                            </div>
+                        </div>
+                        <div class="box" style="background: #f0fff4;">
+                            <h4>✅ With Memory</h4>
+                            <div style="margin-top: 15px; font-family: monospace; font-size: 0.95em;">
+                                <p><strong>User:</strong> "My name is Alice"</p>
+                                <p><strong>AI:</strong> "Nice to meet you, Alice!"</p>
+                                <p style="margin-top: 10px;"><strong>User:</strong> "What's my name?"</p>
+                                <p><strong>AI:</strong> "Your name is Alice!"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Memory =</strong> Store and retrieve conversation history to maintain context</p>
+                    </div>
+                </div>
+
+                <!-- Slide 13: Types of Memory -->
+                <div class="slide">
+                    <span class="section-badge">4.4 Memory Systems in LangChain</span>
+                    <h2>📚 Types of Memory</h2>
+                    <table>
+                        <tr>
+                            <th>Memory Type</th>
+                            <th>Description</th>
+                            <th>Use Case</th>
+                        </tr>
+                        <tr>
+                            <td><strong>ConversationBufferMemory</strong></td>
+                            <td>Stores all messages</td>
+                            <td>Short conversations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ConversationBufferWindowMemory</strong></td>
+                            <td>Keeps last N messages</td>
+                            <td>Medium conversations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ConversationSummaryMemory</strong></td>
+                            <td>Summarizes old messages</td>
+                            <td>Long conversations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ConversationKGMemory</strong></td>
+                            <td>Extracts knowledge graph</td>
+                            <td>Complex relationships</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VectorStoreMemory</strong></td>
+                            <td>Semantic search over history</td>
+                            <td>Large context retrieval</td>
+                        </tr>
+                    </table>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <p><strong>⚠️ Token Limits:</strong> More memory = more tokens = higher costs. Choose wisely!</p>
+                    </div>
+                </div>
+
+        <!-- Slide 14: Conversation Buffer Memory -->
+        <div class="slide">
+            <span class="section-badge">4.4 Memory Systems in LangChain</span>
+            <h2>💾 ConversationBufferMemory Example</h2>
+            
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain.memory <span class="keyword">import</span> ConversationBufferMemory
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> ConversationChain
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># 1. Create memory</span>
+        memory = ConversationBufferMemory()
+
+        <span class="comment"># 2. Create conversation chain with memory</span>
+        conversation = ConversationChain(
+            llm=ChatOpenAI(temperature=0.7),
+            memory=memory,
+            verbose=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># 3. Have a conversation</span>
+        response1 = conversation.predict(input=<span class="string">"Hi, I'm learning LangChain"</span>)
+        <span class="keyword">print</span>(response1)
+
+        response2 = conversation.predict(input=<span class="string">"What was I just learning about?"</span>)
+        <span class="keyword">print</span>(response2)  <span class="comment"># Remembers: "You're learning LangChain!"</span>
+
+        <span class="comment"># 4. View conversation history</span>
+        <span class="keyword">print</span>(memory.buffer)</code></pre>
+            </div>
+            
+            <div class="success-box" style="margin-top: 15px;">
+                <p><strong>✨ Magic:</strong> The chain automatically includes conversation history in each call!</p>
+            </div>
+        </div>
+                <!-- SECTION 5: AGENTS AND TOOLS -->
+
+                <!-- Slide 15: What Are Agents -->
+                <div class="slide">
+                    <span class="section-badge">4.5 Agents & Tools Implementation</span>
+                    <h2>🤖 What Are Agents?</h2>
+                    <div class="highlight">
+                        <h3>Definition</h3>
+                        <p style="font-size: 1.3em; margin-top: 10px;">
+                            <strong>Agents</strong> = AI systems that can decide which tools to use and in what order to accomplish a task
+                        </p>
+                    </div>
+                    <div class="diagram" style="margin-top: 25px;">
+                        <h4>Agent Decision-Making Loop</h4>
+                        <div style="margin-top: 20px;">
+                            <div class="flow-box" style="background: #e3f2fd;">
+                                <strong>User Query:</strong> "What's the weather in Tokyo and Paris?"
+                            </div>
+                            <div class="arrow">↓</div>
+                            <div class="flow-box" style="background: #fff3e0;">
+                                <strong>Agent Thinks:</strong> "I need to use the weather tool twice"
+                            </div>
+                            <div class="arrow">↓</div>
+                            <div class="flow-box" style="background: #f3e5f5;">
+                                <strong>Action 1:</strong> weather_tool("Tokyo")
+                            </div>
+                            <div class="arrow">↓</div>
+                            <div class="flow-box" style="background: #f3e5f5;">
+                                <strong>Action 2:</strong> weather_tool("Paris")
+                            </div>
+                            <div class="arrow">↓</div>
+                            <div class="flow-box" style="background: #e8f5e9;">
+                                <strong>Final Answer:</strong> "Tokyo: 22°C, Paris: 18°C"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 16: ReAct Framework -->
+                <div class="slide">
+                    <span class="section-badge">4.5 Agents & Tools Implementation</span>
+                    <h2>🔄 ReAct: Reasoning + Acting</h2>
+                    <div class="highlight">
+                        <h3>ReAct Pattern</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;">
+                            <strong>Thought</strong> → <strong>Action</strong> → <strong>Observation</strong> → (repeat) → <strong>Answer</strong>
+                        </p>
+                    </div>
+                    <div class="box" style="margin-top: 20px;">
+                        <h4>Example: "What's 25% of the population of France?"</h4>
+                        <div style="margin-top: 15px; font-family: monospace; font-size: 0.95em;">
+                            <p><strong style="color: #667eea;">Thought 1:</strong> I need to find France's population first</p>
+                            <p><strong style="color: #f6ad55;">Action 1:</strong> search("population of France")</p>
+                            <p><strong style="color: #48bb78;">Observation 1:</strong> 67 million</p>
+                            
+                            <p style="margin-top: 10px;"><strong style="color: #667eea;">Thought 2:</strong> Now I need to calculate 25% of 67 million</p>
+                            <p><strong style="color: #f6ad55;">Action 2:</strong> calculator("67000000 * 0.25")</p>
+                            <p><strong style="color: #48bb78;">Observation 2:</strong> 16,750,000</p>
+                            
+                            <p style="margin-top: 10px;"><strong style="color: #667eea;">Thought 3:</strong> I have the answer</p>
+                            <p><strong style="color: #9f7aea;">Final Answer:</strong> 25% of France's population is 16.75 million</p>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- Slide 17: Building an Agent -->
+        <div class="slide">
+            <span class="section-badge">4.5 Agents & Tools Implementation</span>
+            <h2>🔧 Building Your First Agent</h2>
+            
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain.agents <span class="keyword">import</span> load_tools, initialize_agent, AgentType
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># 1. Initialize LLM</span>
+        llm = ChatOpenAI(temperature=0)
+
+        <span class="comment"># 2. Load tools</span>
+        tools = load_tools([
+            <span class="string">"serpapi"</span>,        <span class="comment"># Web search</span>
+            <span class="string">"llm-math"</span>,       <span class="comment"># Calculator</span>
+        ], llm=llm)
+
+        <span class="comment"># 3. Initialize agent</span>
+        agent = initialize_agent(
+            tools=tools,
+            llm=llm,
+            agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,
+            verbose=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># 4. Run agent</span>
+        result = agent.run(<span class="string">"What's the square root of the population of Tokyo?"</span>)
+        <span class="keyword">print</span>(result)</code></pre>
+            </div>
+            
+            <div class="success-box" style="margin-top: 15px;">
+                <p><strong>The agent will:</strong></p>
+                <ul style="margin-top: 10px;">
+                    <li>Search for Tokyo's population</li>
+                    <li>Use calculator to find square root</li>
+                    <li>Return the answer</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 18: Custom Tools -->
+        <div class="slide">
+            <span class="section-badge">4.5 Agents & Tools Implementation</span>
+            <h2>🛠️ Creating Custom Tools</h2>
+            
+            <div class="code-block">
+                <pre><code><span class="keyword">from</span> langchain.tools <span class="keyword">import</span> BaseTool
+        <span class="keyword">from</span> typing <span class="keyword">import</span> Optional
+
+        <span class="comment"># Method 1: Function decorator</span>
+        <span class="keyword">from</span> langchain.tools <span class="keyword">import</span> tool
+
+        <span class="keyword">@tool</span>
+        <span class="keyword">def</span> <span class="function">get_word_length</span>(word: str) -> int:
+            <span class="string">"""Returns the length of a word"""</span>
+            <span class="keyword">return</span> <span class="function">len</span>(word)
+
+        <span class="comment"># Method 2: Custom Tool class</span>
+        <span class="keyword">class</span> <span class="function">CustomSearchTool</span>(BaseTool):
+            name = <span class="string">"custom_search"</span>
+            description = <span class="string">"Useful for searching company database"</span>
+
+            <span class="keyword">def</span> <span class="function">_run</span>(self, query: str) -> str:
+                <span class="comment"># Your custom logic here</span>
+                results = search_company_db(query)
+                <span class="keyword">return</span> results
+
+            <span class="keyword">def</span> <span class="function">_arun</span>(self, query: str):
+                <span class="keyword">raise</span> NotImplementedError(<span class="string">"Async not supported"</span>)
+
+        <span class="comment"># Use custom tools with agent</span>
+        tools = [get_word_length, CustomSearchTool()]
+        agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION)</code></pre>
+            </div>
+        </div>
+
+        <!-- Slide 19: Document Loaders -->
+        <div class="slide">
+            <span class="section-badge">4.6 Document Loading & Text Splitting</span>
+            <h2>📄 Document Loaders</h2>
+            <h3>Loading Data from Various Sources</h3>
+            
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="box">
+                    <h4>File Loaders</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+                        <pre><code><span class="keyword">from</span> langchain.document_loaders <span class="keyword">import</span> (
+            PDFLoader,
+            TextLoader,
+            CSVLoader,
+            UnstructuredWordDocumentLoader
+        )
+
+        <span class="comment"># Load PDF</span>
+        pdf_loader = PDFLoader(<span class="string">"file.pdf"</span>)
+        docs = pdf_loader.load()
+
+        <span class="comment"># Load Text</span>
+        text_loader = TextLoader(<span class="string">"file.txt"</span>)
+        docs = text_loader.load()</code></pre>
+                    </div>
+                </div>
+                
+                <div class="box">
+                    <h4>Web & API Loaders</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+                        <pre><code><span class="keyword">from</span> langchain.document_loaders <span class="keyword">import</span> (
+            WebBaseLoader,
+            NotionDBLoader,
+            GoogleDriveLoader
+        )
+
+        <span class="comment"># Load webpage</span>
+        web_loader = WebBaseLoader(<span class="string">"https://example.com"</span>)
+        docs = web_loader.load()
+
+        <span class="comment"># Load from Notion</span>
+        notion_loader = NotionDBLoader(token)
+        docs = notion_loader.load()</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-box" style="margin-top: 20px;">
+                <p><strong>📦 80+ Built-in Loaders:</strong> PDF, Word, Excel, HTML, Markdown, JSON, SQL databases, Cloud storage, APIs, and more!</p>
+            </div>
+        </div>
+
+        <!-- Slide 20: Text Splitting -->
+        <div class="slide">
+            <span class="section-badge">4.6 Document Loading & Text Splitting</span>
+            <h2>✂️ Text Splitting: Why & How</h2>
+            
+            <div class="highlight">
+                <h3>Why Split Text?</h3>
+                <p style="font-size: 1.2em; margin-top: 10px;">
+                    LLMs have <strong>token limits</strong>. Large documents must be split into chunks.
+                </p>
+            </div>
+            
+            <div class="grid-2" style="margin-top: 20px;">
+                <div class="box">
+                    <h4>Character-based Splitting</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+                        <pre><code><span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> CharacterTextSplitter
+
+        splitter = CharacterTextSplitter(
+            chunk_size=1000,   <span class="comment"># Characters per chunk</span>
+            chunk_overlap=200, <span class="comment"># Overlap between chunks</span>
+            separator=<span class="string">"\n"</span>
+        )
+
+        chunks = splitter.split_text(long_text)</code></pre>
+                    </div>
+                </div>
+                
+                <div class="box">
+                    <h4>Recursive Splitting (Smart)</h4>
+                    <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+                        <pre><code><span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> RecursiveCharacterTextSplitter
+
+        splitter = RecursiveCharacterTextSplitter(
+            chunk_size=1000,
+            chunk_overlap=200,
+            separators=[<span class="string">"\n\n"</span>, <span class="string">"\n"</span>, <span class="string">" "</span>, <span class="string">""</span>]
+        )
+
+        chunks = splitter.split_documents(docs)</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tip-box" style="margin-top: 20px;">
+                <p><strong>💡 Best Practice:</strong> Use RecursiveCharacterTextSplitter - it tries to keep paragraphs together!</p>
+            </div>
+        </div>
+
+                <!-- Slide 21: Chunking Strategy -->
+                <div class="slide">
+                    <span class="section-badge">4.6 Document Loading & Text Splitting</span>
+                    <h2>🎯 Chunking Strategy Matters</h2>
+                    <table>
+                        <tr>
+                            <th>Chunk Size</th>
+                            <th>Pros</th>
+                            <th>Cons</th>
+                            <th>Use Case</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Small (200-500)</strong></td>
+                            <td>Precise retrieval</td>
+                            <td>May lose context</td>
+                            <td>FAQ, definitions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medium (500-1500)</strong></td>
+                            <td>Good balance</td>
+                            <td>-</td>
+                            <td>Most applications</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Large (1500-3000)</strong></td>
+                            <td>More context</td>
+                            <td>Less precise, costly</td>
+                            <td>Long documents, narratives</td>
+                        </tr>
+                    </table>
+                    <h3 style="margin-top: 25px;">Overlap is Crucial</h3>
+                    <div class="two-column" style="margin-top: 15px;">
+                        <div class="box" style="background: #fff5f5;">
+                            <h4>❌ No Overlap</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                Chunk 1: "...important concept is"<br>
+                                Chunk 2: "called machine learning..."
+                            </p>
+                            <p style="margin-top: 10px;">Sentence split across chunks! 😱</p>
+                        </div>
+                        <div class="box" style="background: #f0fff4;">
+                            <h4>✅ With Overlap (200)</h4>
+                            <p style="margin-top: 10px; font-family: monospace; font-size: 0.9em;">
+                                Chunk 1: "...important concept is called machine learning..."<br>
+                                Chunk 2: "is called machine learning which..."
+                            </p>
+                            <p style="margin-top: 10px;">Context preserved! ✨</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 7: CONVERSATIONAL APPS -->
+
+                <!-- Slide 22: Building Chatbots -->
+                <div class="slide">
+                    <span class="section-badge">4.7 Building Conversational Applications</span>
+                    <h2>💬 Building a Complete Chatbot</h2>
+                    <div class="code-block">
+        <pre><code><span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> ConversationChain
+        <span class="keyword">from</span> langchain.memory <span class="keyword">import</span> ConversationBufferWindowMemory
+        <span class="keyword">from</span> langchain.prompts <span class="keyword">import</span> (
+            ChatPromptTemplate,
+            SystemMessagePromptTemplate,
+            HumanMessagePromptTemplate,
+            MessagesPlaceholder
+        )
+
+        <span class="comment"># 1. Create memory (keeps last 5 exchanges)</span>
+        memory = ConversationBufferWindowMemory(
+            k=5,
+            return_messages=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># 2. Create prompt with memory placeholder</span>
+        prompt = ChatPromptTemplate.from_messages([
+            SystemMessagePromptTemplate.from_template(
+                <span class="string">"You are a helpful AI assistant for a tech company."</span>
+            ),
+            MessagesPlaceholder(variable_name=<span class="string">"history"</span>),
+            HumanMessagePromptTemplate.from_template(<span class="string">"{input}"</span>)
+        ])
+
+        <span class="comment"># 3. Create conversation chain</span>
+        conversation = ConversationChain(
+            llm=ChatOpenAI(temperature=0.7),
+            memory=memory,
+            prompt=prompt,
+            verbose=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># 4. Chat loop</span>
+        <span class="keyword">while</span> <span class="keyword">True</span>:
+            user_input = <span class="function">input</span>(<span class="string">"You: "</span>)
+            <span class="keyword">if</span> user_input.lower() == <span class="string">"quit"</span>:
+                <span class="keyword">break</span>
+            response = conversation.predict(input=user_input)
+            <span class="keyword">print</span>(<span class="function">f</span><span class="string">"AI: {response}"</span>)</code></pre>
+        </div>
+                </div>
+
+                <!-- Slide 23: Streaming Responses -->
+                <div class="slide">
+                    <span class="section-badge">4.7 Building Conversational Applications</span>
+                    <h2>⚡ Streaming Responses (Like ChatGPT)</h2>
+                    <div class="highlight">
+                        <h3>Why Streaming?</h3>
+                        <p style="font-size: 1.2em; margin-top: 10px;">
+                            Users see responses appear <strong>word-by-word</strong> instead of waiting for the entire response
+                        </p>
+                    </div>
+                    <div class="code-block" style="margin-top: 20px;">
+        <pre><code><span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+        <span class="keyword">from</span> langchain.callbacks.streaming_stdout <span class="keyword">import</span> StreamingStdOutCallbackHandler
+
+        <span class="comment"># Enable streaming</span>
+        llm = ChatOpenAI(
+            temperature=0.7,
+            streaming=<span class="keyword">True</span>,
+            callbacks=[StreamingStdOutCallbackHandler()]
+        )
+
+        <span class="comment"># Use with chain</span>
+        chain = LLMChain(llm=llm, prompt=prompt)
+        response = chain.run(<span class="string">"Write a story about AI"</span>)
+
+        <span class="comment"># Text appears word by word!</span></code></pre>
+        </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>✨ Result:</strong> Professional user experience with real-time feedback</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: CASE STUDIES -->
+
+                <!-- Slide 24: Case Study 1 - Document Q&A -->
+                <div class="slide">
+                    <span class="section-badge">4.8 Case Studies</span>
+                    <h2>📚 Case Study 1: Document Q&A System</h2>
+                    <h3>Build a "Chat with Your PDFs" App</h3>
+                    <div class="code-block">
+        <pre><code><span class="keyword">from</span> langchain.document_loaders <span class="keyword">import</span> PyPDFLoader
+        <span class="keyword">from</span> langchain.text_splitter <span class="keyword">import</span> RecursiveCharacterTextSplitter
+        <span class="keyword">from</span> langchain.embeddings <span class="keyword">import</span> OpenAIEmbeddings
+        <span class="keyword">from</span> langchain.vectorstores <span class="keyword">import</span> Chroma
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> RetrievalQA
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+
+        <span class="comment"># 1. Load document</span>
+        loader = PyPDFLoader(<span class="string">"company_handbook.pdf"</span>)
+        documents = loader.load()
+
+        <span class="comment"># 2. Split into chunks</span>
+        text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+        chunks = text_splitter.split_documents(documents)
+
+        <span class="comment"># 3. Create embeddings and store in vector DB</span>
+        embeddings = OpenAIEmbeddings()
+        vectorstore = Chroma.from_documents(chunks, embeddings)
+
+        <span class="comment"># 4. Create retrieval QA chain</span>
+        qa_chain = RetrievalQA.from_chain_type(
+            llm=ChatOpenAI(temperature=0),
+            chain_type=<span class="string">"stuff"</span>,
+            retriever=vectorstore.as_retriever()
+        )
+
+        <span class="comment"># 5. Ask questions!</span>
+        result = qa_chain.run(<span class="string">"What's the vacation policy?"</span>)
+        <span class="keyword">print</span>(result)</code></pre>
+        </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <p><strong>🎯 Result:</strong> A working document Q&A system in ~15 lines of code!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 25: Case Study 2 - Research Assistant -->
+                <div class="slide">
+                    <span class="section-badge">4.8 Case Studies</span>
+                    <h2>🔬 Case Study 2: Research Assistant Agent</h2>
+                    <h3>Multi-Tool Agent for Research Tasks</h3>
+                    <div class="code-block">
+        <pre><code><span class="keyword">from</span> langchain.agents <span class="keyword">import</span> initialize_agent, AgentType
+        <span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+        <span class="keyword">from</span> langchain.tools <span class="keyword">import</span> Tool
+        <span class="keyword">from</span> langchain.utilities <span class="keyword">import</span> WikipediaAPIWrapper, PythonREPL
+
+        <span class="comment"># Define tools</span>
+        wikipedia = WikipediaAPIWrapper()
+        python_repl = PythonREPL()
+
+        tools = [
+            Tool(
+                name=<span class="string">"Wikipedia"</span>,
+                func=wikipedia.run,
+                description=<span class="string">"Search Wikipedia for factual information"</span>
+            ),
+            Tool(
+                name=<span class="string">"Python_REPL"</span>,
+                func=python_repl.run,
+                description=<span class="string">"Execute Python code for calculations"</span>
+            )
+        ]
+
+        <span class="comment"># Create agent</span>
+        agent = initialize_agent(
+            tools,
+            ChatOpenAI(temperature=0),
+            agent=AgentType.CHAT_ZERO_SHOT_REACT_DESCRIPTION,
+            verbose=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># Complex research query</span>
+        result = agent.run(<span class="string">"""
+        What was the GDP of Japan in 2020, and what's 15% of that amount?
+        """</span>)</code></pre>
+        </div>
+                    <div class="tip-box" style="margin-top: 15px;">
+                        <p><strong>💡 The agent will:</strong> Search Wikipedia for Japan's GDP → Extract the number → Use Python to calculate 15%</p>
+                    </div>
+                </div>
+
+                <!-- Slide 26: Case Study 3 - Customer Support -->
+                <div class="slide">
+                    <span class="section-badge">4.8 Case Studies</span>
+                    <h2>🎧 Case Study 3: Customer Support Bot</h2>
+                    <h3>With Memory + Document Retrieval + Structured Output</h3>
+                    <div class="code-block" style="font-size: 0.9em;">
+        <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> ConversationChain
+        <span class="keyword">from</span> langchain.memory <span class="keyword">import</span> ConversationSummaryMemory
+        <span class="keyword">from</span> langchain.prompts <span class="keyword">import</span> PromptTemplate
+
+        <span class="comment"># System prompt for support agent</span>
+        template = <span class="string">"""You are a customer support agent for TechCorp.
+
+        Current conversation:
+        {history}
+
+        Customer: {input}
+
+        Guidelines:
+        - Be helpful and empathetic
+        - Check knowledge base before answering
+        - Escalate complex issues to human agents
+        - Always maintain professional tone
+
+        Response:"""</span>
+
+        prompt = PromptTemplate(
+            input_variables=[<span class="string">"history"</span>, <span class="string">"input"</span>],
+            template=template
+        )
+
+        <span class="comment"># Use summary memory for long conversations</span>
+        memory = ConversationSummaryMemory(
+            llm=ChatOpenAI(temperature=0),
+            max_token_limit=1000
+        )
+
+        <span class="comment"># Create support chain</span>
+        support_chain = ConversationChain(
+            llm=ChatOpenAI(temperature=0.7),
+            prompt=prompt,
+            memory=memory,
+            verbose=<span class="keyword">True</span>
+        )
+
+        <span class="comment"># Handle customer queries</span>
+        response = support_chain.predict(input=<span class="string">"My order hasn't arrived yet"</span>)</code></pre>
+        </div>
+                </div>
+
+                <!-- Slide 27: Advanced Patterns -->
+                <div class="slide">
+                    <span class="section-badge">4.8 Case Studies</span>
+                    <h2>🚀 Advanced LangChain Patterns</h2>
+                    <div class="grid-2">
+                        <div class="card">
+                            <h4>1. Router Chains</h4>
+                            <p style="margin-top: 10px;">Route to different chains based on input type</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.chains.router <span class="keyword">import</span> MultiPromptChain
+
+        <span class="comment"># Different chains for different topics</span>
+        chains = {
+            <span class="string">"tech"</span>: tech_chain,
+            <span class="string">"sales"</span>: sales_chain,
+            <span class="string">"hr"</span>: hr_chain
+        }
+
+        router = MultiPromptChain(chains)</code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>2. MapReduce Chains</h4>
+                            <p style="margin-top: 10px;">Process multiple documents in parallel</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> MapReduceDocumentsChain
+
+        <span class="comment"># Summarize each doc, then combine</span>
+        chain = MapReduceDocumentsChain(
+            combine_documents_chain=combine_chain,
+            collapse_documents_chain=collapse_chain
+        )</code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>3. Sequential Chains</h4>
+                            <p style="margin-top: 10px;">Multi-step workflows with complex logic</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> SequentialChain
+
+        <span class="comment"># Chain outputs feed into next chain</span>
+        overall_chain = SequentialChain(
+            chains=[analyze, summarize, recommend]
+        )</code></pre>
+        </div>
+                        </div>
+                        <div class="card">
+                            <h4>4. Fallback Chains</h4>
+                            <p style="margin-top: 10px;">Try multiple strategies if one fails</p>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.8em;">
+        <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> FallbackChain
+
+        <span class="comment"># Try GPT-4, fallback to GPT-3.5</span>
+        chain = FallbackChain(
+            chains=[expensive_chain, cheap_chain]
+        )</code></pre>
+        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 28: Best Practices -->
+                <div class="slide">
+                    <h2>✨ LangChain Best Practices</h2>
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>🎯 Design Patterns</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Start simple:</strong> LLMChain first, then add complexity</li>
+                                <li><strong>Use templates:</strong> Separate prompts from code</li>
+                                <li><strong>Add memory wisely:</strong> Balance context vs cost</li>
+                                <li><strong>Cache embeddings:</strong> Don't recompute unnecessarily</li>
+                                <li><strong>Use verbose mode:</strong> Debug with visibility</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>⚡ Performance Tips</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li><strong>Async operations:</strong> Use async chains for speed</li>
+                                <li><strong>Batch processing:</strong> Process multiple inputs together</li>
+                                <li><strong>Smaller chunks:</strong> Balance retrieval quality vs cost</li>
+                                <li><strong>Token tracking:</strong> Monitor usage to control costs</li>
+                                <li><strong>Model selection:</strong> Use cheaper models where possible</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <h4>⚠️ Common Pitfalls</h4>
+                        <ul style="margin-top: 10px;">
+                            <li><strong>Too much memory:</strong> Hitting token limits, high costs</li>
+                            <li><strong>No error handling:</strong> Apps crash on API failures</li>
+                            <li><strong>Poor chunking:</strong> Context lost, bad retrieval</li>
+                            <li><strong>Verbose in production:</strong> Exposing system prompts to users</li>
+                            <li><strong>No rate limiting:</strong> Getting blocked by API providers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 29: Production Considerations -->
+                <div class="slide">
+                    <h2>🏭 Taking LangChain to Production</h2>
+                    <h3>What You Need to Consider</h3>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="card">
+                            <h4>🔒 Security</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>API key management</li>
+                                <li>Input sanitization</li>
+                                <li>Output filtering</li>
+                                <li>User data privacy</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>📊 Monitoring</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Token usage tracking</li>
+                                <li>Error logging</li>
+                                <li>Performance metrics</li>
+                                <li>User feedback</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>💰 Cost Management</h4>
+                            <ul style="margin-top: 10px; font-size: 0.95em;">
+                                <li>Rate limiting</li>
+                                <li>Caching results</li>
+                                <li>Model selection</li>
+                                <li>Budget alerts</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 style="margin-top: 25px;">Deployment Architecture</h3>
+                    <div class="code-block" style="margin-top: 15px;">
+        <pre><code><span class="comment"># Example: FastAPI + LangChain</span>
+        <span class="keyword">from</span> fastapi <span class="keyword">import</span> FastAPI
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> ConversationChain
+
+        app = FastAPI()
+
+        <span class="comment"># Initialize chain once</span>
+        chain = ConversationChain(llm=ChatOpenAI(), memory=memory)
+
+        <span class="keyword">@app.post</span>(<span class="string">"/chat"</span>)
+        <span class="keyword">async def</span> <span class="function">chat</span>(message: str):
+            <span class="keyword">try</span>:
+                response = chain.predict(input=message)
+                <span class="keyword">return</span> {<span class="string">"response"</span>: response}
+            <span class="keyword">except</span> Exception <span class="keyword">as</span> e:
+                <span class="keyword">return</span> {<span class="string">"error"</span>: <span class="function">str</span>(e)}</code></pre>
+        </div>
+                </div>
+
+                <!-- Slide 30: Key Takeaways -->
+                <div class="slide">
+                    <h2>🎯 Key Takeaways</h2>
+                    <div class="grid-3" style="margin-top: 20px;">
+                        <div class="box">
+                            <h4>🧩 Core Concepts</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Models: LLM abstraction</li>
+                                <li>Prompts: Reusable templates</li>
+                                <li>Chains: Composable workflows</li>
+                                <li>Memory: Conversation context</li>
+                                <li>Agents: Autonomous reasoning</li>
+                                <li>Tools: External capabilities</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🏗️ What You Can Build</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Chatbots with memory</li>
+                                <li>Document Q&A systems</li>
+                                <li>Research assistants</li>
+                                <li>Customer support bots</li>
+                                <li>Data analysis tools</li>
+                                <li>Multi-step workflows</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>💡 Key Principles</h4>
+                            <ul style="font-size: 0.95em;">
+                                <li>Start simple, add complexity</li>
+                                <li>Compose from building blocks</li>
+                                <li>Test iteratively</li>
+                                <li>Monitor in production</li>
+                                <li>Balance cost vs performance</li>
+                                <li>Handle errors gracefully</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>🔥 The Power of LangChain</h3>
+                        <p style="font-size: 1.4em; margin-top: 15px; text-align: center;">
+                            <strong>From Prompt → Production App in Minutes</strong>
+                        </p>
+                        <p style="text-align: center; margin-top: 10px; font-size: 1.1em;">
+                            LangChain handles the plumbing so you can focus on building amazing AI applications
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 31: Assignment -->
+                <div class="slide">
+                    <h2>📝 Homework Assignment</h2>
+                    <div class="warning-box">
+                        <h3>Assignment: Build a Complete LangChain Application</h3>
+                        <p style="font-size: 1.1em; margin-top: 10px;"><strong>Due:</strong> Next class</p>
+                    </div>
+                    <h3 style="margin-top: 25px;">Choose ONE Project:</h3>
+                    <div class="grid-2" style="margin-top: 15px;">
+                        <div class="card">
+                            <h4>Project 1: Smart Document Assistant</h4>
+                            <p style="margin-top: 10px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 8px;">
+                                <li>Load and process 3+ PDF documents</li>
+                                <li>Implement chunking strategy</li>
+                                <li>Create Q&A chain with vector store</li>
+                                <li>Add conversational memory</li>
+                                <li>Handle errors gracefully</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Project 2: Multi-Tool Agent</h4>
+                            <p style="margin-top: 10px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 8px;">
+                                <li>Create 2+ custom tools</li>
+                                <li>Build ReAct agent</li>
+                                <li>Demonstrate multi-step reasoning</li>
+                                <li>Add conversation history</li>
+                                <li>Include verbose logging</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Project 3: Chatbot with Personality</h4>
+                            <p style="margin-top: 10px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 8px;">
+                                <li>Custom system prompt with role</li>
+                                <li>Conversation memory (buffer or summary)</li>
+                                <li>Streaming responses</li>
+                                <li>Chat history export</li>
+                                <li>Command-line or web interface</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h4>Project 4: Sequential Workflow</h4>
+                            <p style="margin-top: 10px;"><strong>Requirements:</strong></p>
+                            <ul style="font-size: 0.95em; margin-top: 8px;">
+                                <li>3+ chained operations</li>
+                                <li>Each chain with different purpose</li>
+                                <li>Use prompt templates</li>
+                                <li>Process complex input → output</li>
+                                <li>Example: analyze → summarize → recommend</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="box" style="margin-top: 20px;">
+                        <h4>Deliverables (100 points):</h4>
+                        <ol style="margin-top: 10px; font-size: 1.1em;">
+                            <li><strong>Code (50 pts):</strong> Clean, commented, working LangChain application</li>
+                            <li><strong>Documentation (20 pts):</strong> README with setup instructions and usage examples</li>
+                            <li><strong>Demo Video (20 pts):</strong> 3-5 min showing your app in action</li>
+                            <li><strong>Reflection (10 pts):</strong> What worked, what was challenging, what you learned</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Slide 32: Resources -->
+                <div class="slide">
+                    <h2>📚 Resources & Next Steps</h2>
+                    <div class="two-column">
+                        <div class="box">
+                            <h4>📖 Official Resources</h4>
+                            <ul>
+                                <li><strong>LangChain Docs:</strong> python.langchain.com</li>
+                                <li><strong>API Reference:</strong> Comprehensive component docs</li>
+                                <li><strong>GitHub:</strong> github.com/langchain-ai/langchain</li>
+                                <li><strong>Discord:</strong> Active community support</li>
+                            </ul>
+                        </div>
+                        <div class="box">
+                            <h4>🎥 Learning Materials</h4>
+                            <ul>
+                                <li><strong>LangChain Cookbook:</strong> Example recipes</li>
+                                <li><strong>YouTube Tutorials:</strong> Sam Witteveen, Greg Kamradt</li>
+                                <li><strong>Blog Posts:</strong> LangChain blog updates</li>
+                                <li><strong>Course Labs:</strong> Practice notebooks</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="highlight" style="margin-top: 30px;">
+                        <h3>📅 Coming Next</h3>
+                        <p style="font-size: 1.3em; margin: 15px 0;">
+                            🔍 <strong>Unit 5: Retrieval Augmented Generation (RAG)</strong>
+                        </p>
+                        <ul style="font-size: 1.2em;">
+                            <li>Vector embeddings and similarity search</li>
+                            <li>Building production RAG systems</li>
+                            <li>Advanced retrieval techniques</li>
+                            <li>Evaluation and optimization</li>
+                        </ul>
+                    </div>
+                    <div class="tip-box" style="margin-top: 20px;">
+                        <p><strong>💡 Practice Tip:</strong> Build small, working examples before tackling your assignment. The LangChain cookbook has tons of examples!</p>
+                    </div>
+                </div>
+
+                <!-- Slide 33: Quick Reference -->
+                <div class="slide">
+                    <h2>📋 Quick Reference Cheat Sheet</h2>
+                    <div class="grid-2" style="font-size: 0.9em;">
+                        <div class="box">
+                            <h4>Basic Setup</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.chat_models <span class="keyword">import</span> ChatOpenAI
+        <span class="keyword">from</span> langchain <span class="keyword">import</span> LLMChain, PromptTemplate
+
+        llm = ChatOpenAI(temperature=0.7)
+        prompt = PromptTemplate.from_template(<span class="string">"..."</span>)
+        chain = LLMChain(llm=llm, prompt=prompt)
+        result = chain.run(input)</code></pre>
+        </div>
+                        </div>
+                        <div class="box">
+                            <h4>With Memory</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.memory <span class="keyword">import</span> ConversationBufferMemory
+        <span class="keyword">from</span> langchain.chains <span class="keyword">import</span> ConversationChain
+
+        memory = ConversationBufferMemory()
+        chain = ConversationChain(llm=llm, memory=memory)
+        result = chain.predict(input=<span class="string">"..."</span>)
+        </div></code></pre>
+                        </div>
+                        <div class="box">
+                            <h4>Agent</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.agents <span class="keyword">import</span> initialize_agent, AgentType
+
+        tools = [...]
+        agent = initialize_agent(
+            tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+        )
+        result = agent.run(<span class="string">"..."</span>)</code></pre>
+        </div>
+                        </div>
+                        <div class="box">
+                            <h4>Document Q&A</h4>
+                            <div class="code-block" style="margin-top: 10px; font-size: 0.85em;">
+        <pre><code><span class="keyword">from</span> langchain.chains <span class="keyword">import</span> RetrievalQA
+
+        qa = RetrievalQA.from_chain_type(
+            llm=llm,
+            retriever=vectorstore.as_retriever()
+        )
+        result = qa.run(<span class="string">"..."</span>)</code></pre>
+        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 34: Q&A -->
+                <div class="slide">
+                    <h2>❓ Questions?</h2>
+                    <div class="highlight" style="margin-top: 80px; text-align: center; padding: 60px;">
+                        <h3 style="font-size: 3em; margin-bottom: 40px;">Let's Discuss!</h3>
+                        <p style="font-size: 1.5em;">
+                            Any questions about:
+                        </p>
+                        <ul style="font-size: 1.3em; text-align: left; max-width: 700px; margin: 30px auto;">
+                            <li>LangChain architecture and components?</li>
+                            <li>Chains and how to compose them?</li>
+                            <li>Memory systems for conversations?</li>
+                            <li>Building agents with tools?</li>
+                            <li>Document loading and processing?</li>
+                            <li>Your project ideas?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 35: Thank You -->
+                <div class="slide title-slide">
+                    <h1>Thank You! 🎉</h1>
+                    <p style="font-size: 1.4em; margin-top: 30px;">You now have the power to build production AI apps!</p>
+                    <p style="font-size: 1.4em;">LangChain is your toolkit—start building!</p>
+                    <div style="margin-top: 80px; font-size: 1.2em; opacity: 0.9;">
+                        <p>📧 Share your projects in class Discord!</p>
+                        <p style="margin-top: 15px;">💻 Start with the cookbook examples!</p>
+                        <p style="margin-top: 15px;">🏗️ Build something amazing for your assignment!</p>
+                        <p style="margin-top: 15px;">🔍 Next: RAG - the secret sauce of modern AI!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-counter">
+                <span id="current-slide">1</span> / <span id="total-slides">35</span>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="prev-btn" onclick="changeSlide(-1)">← Previous</button>
+                <button class="nav-button" id="next-btn" onclick="changeSlide(1)">Next →</button>
+            </div>
+        </main>
+</div>
+
+<script src="../assets/js/slides.js"></script>
+</body>
+</html><!DOCTYPE html>
