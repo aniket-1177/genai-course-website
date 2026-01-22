@@ -828,3 +828,149 @@ tr:hover {
     width: 0%;
     transition: width 0.4s ease-out;
 }
+
+/* ────────────────────────────────────────
+   Collapsible Sidebar – Simple & Mobile-first
+───────────────────────────────────────── */
+
+/* Hide checkbox visually but keep it functional */
+.sidebar-toggle-checkbox {
+    display: none;
+}
+
+/* Hamburger icon – only visible when sidebar can be toggled */
+.hamburger {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: none;               /* hidden by default on large screens */
+}
+
+.hamburger span {
+    position: absolute;
+    width: 28px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+}
+
+.hamburger span:nth-child(1) { top: 10px; }
+.hamburger span:nth-child(2) { top: 18px; }
+.hamburger span:nth-child(3) { top: 26px; }
+
+/* When checked → X icon */
+.sidebar-toggle-checkbox:checked + .hamburger span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 18px;
+}
+.sidebar-toggle-checkbox:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+}
+.sidebar-toggle-checkbox:checked + .hamburger span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 18px;
+}
+
+/* Sidebar behavior */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(135deg, #4c51bf 0%, #5a3f8c 100%); /* your darker suggestion or keep original */
+    color: white;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: transform 0.35s ease, width 0.35s ease;
+    position: relative;
+    z-index: 1000;
+}
+
+/* On large screens*/
+@media (min-width: 993px) {
+    .hamburger {
+        display: block;
+    }
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        transform: translateX(-100%); /* hidden off-screen */
+        width: 280px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* When toggled open */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper .sidebar {
+        transform: translateX(0);
+    }
+
+    /* Push main content right when sidebar is open (optional nice effect) */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper .main-content {
+        transform: translateX(280px);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Optional: dim background when sidebar open */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 900;
+        opacity: 0;
+        transition: opacity 0.4s;
+        pointer-events: none;
+    }
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper::after {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+/* On smaller screens or when collapsible: hidden by default */
+@media (max-width: 992px) {
+    .hamburger {
+        display: block;
+    }
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        transform: translateX(-100%); /* hidden off-screen */
+        width: 280px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* When toggled open */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper .sidebar {
+        transform: translateX(0);
+    }
+
+    /* Push main content right when sidebar is open (optional nice effect) */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper .main-content {
+        transform: translateX(280px);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Optional: dim background when sidebar open */
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 900;
+        opacity: 0;
+        transition: opacity 0.4s;
+        pointer-events: none;
+    }
+    .sidebar-toggle-checkbox:checked ~ .course-wrapper::after {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
